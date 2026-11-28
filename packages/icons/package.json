@@ -58,7 +58,7 @@
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
     "@phosphor-icons/react": "^2.1.10",
-    "@storybook/react-vite": "^10.6.7",
+    "@storybook/react-vite": "^10.6.8",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.6",
@@ -69,11 +69,11 @@
     "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "storybook": "^10.6.7",
+    "storybook": "^10.6.8",
     "tsdown": "^0.23.7",
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.1"
   },
   "license": "MIT",
   "bugs": {

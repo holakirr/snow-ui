@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.3.7
+
+### Patch Changes
+
+- [#297](https://github.com/holakirr/snow-ui/pull/297) [`cb5a953`](https://github.com/holakirr/snow-ui/commit/cb5a953563fe9adc3250b4412924d51c47f75d82) Thanks [@holakirr](https://github.com/holakirr)! - Update tailwind-merge to 3.7.1 for the latest class-merging fixes.
+
 ## 5.3.6
 
 ### Patch Changes

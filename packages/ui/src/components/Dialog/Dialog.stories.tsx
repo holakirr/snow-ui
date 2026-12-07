@@ -108,7 +108,10 @@ export const Default: Story = {
     await step(
       'closes with Escape and returns focus to the trigger',
       async () => {
+        const dialog = page.getByRole('dialog')
         await userEvent.keyboard('{Escape}')
+        // Finish the exit animation before checking Radix's deferred unmount.
+        await settleLayout(dialog)
         await waitFor(() =>
           expect(page.queryByRole('dialog')).not.toBeInTheDocument(),
         )
@@ -118,7 +121,9 @@ export const Default: Story = {
 
     await step('closes with the close button too', async () => {
       await userEvent.click(trigger)
+      const dialog = await page.findByRole('dialog')
       await userEvent.click(await page.findByRole('button', { name: 'Close' }))
+      await settleLayout(dialog)
       await waitFor(() =>
         expect(page.queryByRole('dialog')).not.toBeInTheDocument(),
       )

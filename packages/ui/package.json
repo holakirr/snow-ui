@@ -117,7 +117,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
-    "@hookform/resolvers": "^7.0.8",
+    "@hookform/resolvers": "^7.0.10",
     "@phosphor-icons/react": "^2.1.10",
     "@storybook/addon-a11y": "^10.6.8",
     "@storybook/addon-docs": "^10.6.8",

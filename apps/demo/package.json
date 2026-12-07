@@ -15,7 +15,7 @@
     "@holakirr/snow-ui": "workspace:*",
     "@holakirr/snow-ui-charts": "workspace:*",
     "@holakirr/snow-ui-icons": "workspace:*",
-    "@hookform/resolvers": "^7.0.8",
+    "@hookform/resolvers": "^7.0.10",
     "@phosphor-icons/react": "^2.1.10",
     "date-fns": "^4.4.0",
     "next": "16.4.6",
@@ -25,11 +25,11 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "1.65.1",
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2"

@@ -110,8 +110,8 @@ export const Default: Story = {
       async () => {
         const dialog = page.getByRole('dialog')
         await userEvent.keyboard('{Escape}')
-        // Finish the exit animation before checking Radix's deferred unmount.
-        await settleLayout(dialog)
+        // Finish both the dialog and its portal overlay before checking unmount.
+        await settleLayout(dialog.ownerDocument.body)
         await waitFor(() =>
           expect(page.queryByRole('dialog')).not.toBeInTheDocument(),
         )
@@ -123,7 +123,7 @@ export const Default: Story = {
       await userEvent.click(trigger)
       const dialog = await page.findByRole('dialog')
       await userEvent.click(await page.findByRole('button', { name: 'Close' }))
-      await settleLayout(dialog)
+      await settleLayout(dialog.ownerDocument.body)
       await waitFor(() =>
         expect(page.queryByRole('dialog')).not.toBeInTheDocument(),
       )

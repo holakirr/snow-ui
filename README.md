@@ -18,6 +18,12 @@ Monorepo for the React implementation of the [SnowUI design kit](https://snowui.
 
 All packages are documented in one Storybook — [snow-ui.holakirr.com](https://snow-ui.holakirr.com) — with guides (Getting started, Theming, Localization and RTL) under "Guides", a usage page for every component under "Components" (when to use it, anatomy, variants, states, accessibility, a link to its Figma component), the charts under "Charts" and icons under "Icons". Its config lives in the root `.storybook/`, the guides in `docs/`; see [Documentation](CONTRIBUTING.md#documentation).
 
+## Page templates
+
+Build an [orders page](https://snow-ui.holakirr.com/?path=/docs/guides-orders-page--docs) with the free MIT components. The example includes a working status filter and the full React source.
+
+[Snow UI Pro](https://pro.snow-ui.holakirr.com/) is a paid collection of editable pages and blocks installed with the shadcn CLI. Preview the [store admin](https://pro.snow-ui.holakirr.com/templates/commerce/orders), [CRM pipeline](https://pro.snow-ui.holakirr.com/templates/crm/deals) or [analytics dashboard](https://pro.snow-ui.holakirr.com/templates/analytics) before choosing a [licence](https://pro.snow-ui.holakirr.com/pricing).
+
 ## Demo
 
 [demo.snow-ui.holakirr.com](https://demo.snow-ui.holakirr.com) — the SnowUI kit's dashboard, sign-in and settings pages built with the three packages in a Next.js (App Router) app, [`apps/demo`](apps/demo): light / dark / system theme, English / Russian, left-to-right / right-to-left, Server Components by default. It consumes the packages like an installed dependency (their built `dist`, the `theme.css` + `@source` Tailwind v4 setup), so it doubles as an integration test of the published entry points. Private, not published; see its [README](apps/demo/README.md).

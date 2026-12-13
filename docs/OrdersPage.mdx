@@ -1,0 +1,27 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks'
+import { OrdersPage } from './OrdersPage'
+import source from './OrdersPage.tsx?raw'
+
+<Meta title="Guides/Orders page" />
+
+# Orders page
+
+Select **Show orders to pack** to hide shipped items. Clear it to see all three orders again.
+
+<OrdersPage />
+
+## Use the example
+
+Follow [Getting started](?path=/docs/guides-getting-started--docs) to install the free library and load its styles. Save this example as `OrdersPage.tsx`, render `<OrdersPage />` and replace the sample orders with your own data. This example is MIT-licensed and needs no key.
+
+<Source code={source} language="tsx" />
+
+## From an orders table to a store admin
+
+| | Free example | Snow UI Pro |
+| --- | --- | --- |
+| Screens | Orders table with a packing filter | Orders, order details, returns, products and customers |
+| Source | Copy the code above | Install pages and blocks with the shadcn CLI |
+| Licence | MIT | Paid, with 12 months of updates |
+
+Try the [orders queue](https://pro.snow-ui.holakirr.com/templates/commerce/orders) and [returns workflow](https://pro.snow-ui.holakirr.com/templates/commerce/returns) with sample data. Your app supplies the backend. [Compare licences](https://pro.snow-ui.holakirr.com/pricing).

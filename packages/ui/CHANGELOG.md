@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.3.8
+
+### Patch Changes
+
+- [#312](https://github.com/holakirr/snow-ui/pull/312) [`8c4947f`](https://github.com/holakirr/snow-ui/commit/8c4947fbc4558ed6690c149d41ba367e7acc3975) Thanks [@holakirr](https://github.com/holakirr)! - Link the interactive orders page and its React source from the package README.
+
 ## 5.3.7
 
 ### Patch Changes

@@ -5,6 +5,8 @@ Build your design using [it](https://www.figma.com/community/file/13011346853020
 
 [Storybook](https://snow-ui.holakirr.com)
 
+Try the [interactive orders page](https://snow-ui.holakirr.com/?path=/docs/guides-orders-page--docs) to see how to filter a table by order status. The guide includes the complete React source under the MIT licence.
+
 Take a look at my [CV](https://holakirr.com) =)
 
 ## Features

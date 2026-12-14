@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -19,16 +20,34 @@ describe('workflows', () => {
     for (const { source } of workflows) {
       const jobs = source.split('jobs:\n')[1] ?? ''
       for (const job of jobs.split(/^ {2}[\w-]+:\n/m)) {
-        if (!/name: Setup (?:locked )?Bun\n/.test(job)) continue
+        if (
+          !/uses: oven-sh\/setup-bun@|npm ci --prefix \.github\/bun|name: Setup (?:locked )?Bun\n/.test(
+            job,
+          )
+        )
+          continue
         const node = job.match(/node-version: (\d+\.\d+\.\d+)\n/)
         expect(
           node,
           'Bun job must select an explicit patched Node',
         ).not.toBeNull()
-        expect(engines).toContain(node?.[1])
+        expect(
+          execFileSync(
+            'bun',
+            [
+              '-e',
+              'process.stdout.write(String(Bun.semver.satisfies(process.argv[1], process.argv[2])))',
+              node?.[1] ?? '',
+              engines,
+            ],
+            { encoding: 'utf8' },
+          ),
+        ).toBe('true')
         const install = job.search(/(?:run: bun install|npm ci --prefix)/)
         expect(install).toBeGreaterThan(-1)
-        expect(job.indexOf('uses: actions/setup-node@')).toBeLessThan(install)
+        const setup = job.indexOf('uses: actions/setup-node@')
+        expect(setup).toBeGreaterThan(-1)
+        expect(setup).toBeLessThan(install)
       }
     }
   })

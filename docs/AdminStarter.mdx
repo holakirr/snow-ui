@@ -1,0 +1,42 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks'
+import { AdminStarter } from './AdminStarter'
+import source from './AdminStarter.tsx?raw'
+import css from './AdminStarter.css?raw'
+
+<Meta title="Guides/Admin Starter" />
+
+# Snow UI Admin Starter
+
+Try **Packing**, search for **lamp**, then switch to **Orders**. Filters apply to the table. The chart and totals always show the sample week.
+
+<div className="sb-unstyled"><AdminStarter /></div>
+
+## Install in a React 19 project
+
+Initialize the shadcn CLI in your TypeScript project first. Then run
+
+```bash
+npx shadcn@latest add https://snow-ui.holakirr.com/admin-starter.json
+```
+
+The command installs the free library and copies two editable files into your components directory. Load the Snow UI stylesheet once in the app entry point. If you already use the Tailwind theme setup in [Getting started](?path=/docs/guides-getting-started--docs), skip the first import.
+
+```tsx
+import '@holakirr/snow-ui/index.css'
+import { AdminStarter } from '@/components/snow-admin/AdminStarter'
+
+export default function App() {
+  return <AdminStarter />
+}
+```
+
+This example uses local sample data. Replace the orders array with your own data for a single week. No API, licence key or payment is required.
+
+## Editable source (MIT)
+
+<Source code={source} language="tsx" />
+<Source code={css} language="css" />
+
+## Need more screens?
+
+Try the [Pro orders queue](https://pro.snow-ui.holakirr.com/templates/commerce/orders) or [returns workflow](https://pro.snow-ui.holakirr.com/templates/commerce/returns). The paid templates include additional pages with mock data. You connect your backend. [Compare licences](https://pro.snow-ui.holakirr.com/pricing).

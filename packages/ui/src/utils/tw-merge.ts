@@ -11,5 +11,8 @@ import { tokenScales } from './token-scales.generated'
  * conflict.
  */
 export const twMerge = extendTailwindMerge({
+  // Tailwind 4 font sizes preserve an explicit leading utility unless they
+  // include a line-height modifier, such as text-lg/7.
+  override: { conflictingClassGroups: { 'font-size': [] } },
   extend: { theme: tokenScales },
 })

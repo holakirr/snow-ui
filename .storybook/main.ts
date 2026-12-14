@@ -37,6 +37,9 @@ const config: StorybookConfig = {
     '@storybook/addon-vitest',
   ],
   framework: '@storybook/react-vite',
+  // Keep the patched TypeScript 6 docgen pipeline and existing props tables.
+  // The root compiler-API alias satisfies its preflight; tsc stays native 7.
+  features: { docgenServer: false },
   typescript: {
     // The props tables: react-docgen-typescript, which follows Radix, cva
     // and shared prop types (react-docgen left half the tables empty).

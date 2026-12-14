@@ -33,6 +33,26 @@ describe('TextStrip', () => {
     expect(strip).not.toHaveClass('bg-black-4', 'font-semibold')
   })
 
+  it.each(['text-[1.5rem]', 'text-lg', 'text-18'])(
+    'keeps the pill line height when overriding only font size with %s',
+    (className) => {
+      render(<TextStrip className={className}>Text</TextStrip>)
+      expect(screen.getByText('Text')).toHaveClass(className, 'leading-7')
+      expect(screen.getByText('Text')).not.toHaveClass('text-14')
+    },
+  )
+
+  it.each(['text-lg/6', 'text-18 leading-6'])(
+    'allows an explicit line-height override with %s',
+    (className) => {
+      render(<TextStrip className={className}>Text</TextStrip>)
+      expect(screen.getByText('Text')).not.toHaveClass('leading-7')
+      for (const utility of className.split(' ')) {
+        expect(screen.getByText('Text')).toHaveClass(utility)
+      }
+    },
+  )
+
   it('gets a boundary with more contrast', () => {
     const { rerender } = render(<TextStrip>Text</TextStrip>)
     expect(screen.getByText('Text')).toHaveClass(

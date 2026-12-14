@@ -12,6 +12,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { isComposingKey } from '../../utils/keyboard'
 import { setNativeValue } from '../../utils/native-value'
 import { twMerge } from '../../utils/tw-merge'
 import { useMessages } from '../SnowUIProvider'
@@ -185,7 +186,7 @@ const Search: FC<SearchProps> = ({
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     onKeyDown?.(event)
-    if (event.defaultPrevented) return
+    if (event.defaultPrevented || isComposingKey(event)) return
     if (event.key === 'Escape' && canClear) {
       event.preventDefault()
       clear()

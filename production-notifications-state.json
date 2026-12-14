@@ -146,6 +146,10 @@
     "49291305235:1": {
       "sha": "c35f08e387e8db93798778f5bac940d78f32cc2f",
       "conclusion": "cancelled"
+    },
+    "49306964469:1": {
+      "sha": "06716c07a281f1b958e7ec4203620c1b6cf8f6fa",
+      "conclusion": "failure"
     }
   },
   "notifiedFailures": {
@@ -160,6 +164,12 @@
       "attempt": 1,
       "sha": "c35f08e387e8db93798778f5bac940d78f32cc2f",
       "category": "interrupted"
+    },
+    "8ba3b0ec8a96fcdf3b25299814e88ea28011aaa1397cceb35c1f9bcc84ca729f": {
+      "runId": 49306964469,
+      "attempt": 1,
+      "sha": "06716c07a281f1b958e7ec4203620c1b6cf8f6fa",
+      "category": "scenario-results"
     }
   },
   "observerError": null,
@@ -181,6 +191,11 @@
       "runId": 49291305235,
       "attempt": 1,
       "messageId": 6
+    },
+    "8ba3b0ec8a96fcdf3b25299814e88ea28011aaa1397cceb35c1f9bcc84ca729f": {
+      "status": "reserved",
+      "runId": 49306964469,
+      "attempt": 1
     }
   },
   "telegramCompletedRuns": {

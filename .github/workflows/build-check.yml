@@ -209,6 +209,7 @@ jobs:
       # binary (npm 12 skips dependencies' install scripts otherwise).
       - name: Setup Bun
         run: |
+          node --version
           npm ci --prefix .github/bun --no-audit --no-fund
           echo "$PWD/.github/bun/node_modules/.bin" >> "$GITHUB_PATH"
 

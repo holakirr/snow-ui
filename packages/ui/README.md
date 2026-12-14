@@ -5,6 +5,22 @@ Build your design using [it](https://www.figma.com/community/file/13011346853020
 
 [Storybook](https://snow-ui.holakirr.com)
 
+## Snow UI Admin Starter
+
+[![Store overview with weekly revenue and searchable orders](https://raw.githubusercontent.com/holakirr/snow-ui/main/docs/admin-starter.png)](https://snow-ui.holakirr.com/?path=/docs/guides-admin-starter--docs)
+
+| | [Admin Starter](https://snow-ui.holakirr.com/?path=/docs/guides-admin-starter--docs) | [Snow UI Pro](https://pro.snow-ui.holakirr.com/) |
+| --- | --- | --- |
+| Store example | Weekly chart, searchable orders, packing filter | [Order details](https://pro.snow-ui.holakirr.com/templates/commerce/orders), products, customers and [returns](https://pro.snow-ui.holakirr.com/templates/commerce/returns) |
+| Licence | MIT, no key | [Paid licence](https://pro.snow-ui.holakirr.com/pricing) |
+| Data | Local sample orders | Mock backends to replace with your API |
+
+In a React 19 TypeScript project with shadcn initialized, [load the Snow UI styles](https://snow-ui.holakirr.com/?path=/docs/guides-getting-started--docs) and install the starter:
+
+```sh
+npx shadcn@latest add https://snow-ui.holakirr.com/admin-starter.json
+```
+
 Try the [interactive orders page](https://snow-ui.holakirr.com/?path=/docs/guides-orders-page--docs) to see how to filter a table by order status. The guide includes the complete React source under the MIT licence.
 
 Take a look at my [CV](https://holakirr.com) =)

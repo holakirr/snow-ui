@@ -2,6 +2,7 @@ import type { StorybookConfig } from '@storybook/react-vite'
 import remarkGfm from 'remark-gfm'
 // The ui and icons packages from source (the charts import `@holakirr/snow-ui`).
 import { workspaceAliases } from '../packages/charts/workspace-aliases.ts'
+import { siteBuildRuntime } from './build-runtime.ts'
 import { reactDocgenTypescriptOptions } from './docgen.ts'
 
 // One Storybook for every workspace package (deployed to snow-ui.holakirr.com).
@@ -50,7 +51,12 @@ const config: StorybookConfig = {
     const { default: react } = await import('@vitejs/plugin-react')
     const { default: tailwindcss } = await import('@tailwindcss/vite')
 
-    viteConfig.plugins = [...(viteConfig.plugins ?? []), react(), tailwindcss()]
+    viteConfig.plugins = [
+      ...(viteConfig.plugins ?? []),
+      react(),
+      tailwindcss(),
+      siteBuildRuntime(),
+    ]
     viteConfig.resolve = {
       ...viteConfig.resolve,
       alias: { ...workspaceAliases },

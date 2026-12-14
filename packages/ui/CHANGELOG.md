@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.3.10
+
+### Patch Changes
+
+- [#321](https://github.com/holakirr/snow-ui/pull/321) [`75bd6ec`](https://github.com/holakirr/snow-ui/commit/75bd6ec65f083b3c09ef95fc4518af634b56b67b) Thanks [@holakirr](https://github.com/holakirr)! - Add a free React admin starter with weekly revenue, searchable orders and dark mode to the docs and package README. Install its editable source with the shadcn CLI.
+
 ## 5.3.9
 
 ### Patch Changes

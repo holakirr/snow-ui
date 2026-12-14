@@ -40,6 +40,11 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Setup patched Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
@@ -135,6 +140,11 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Setup patched Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
@@ -207,8 +217,14 @@ jobs:
       # scripts/workflows.test.ts keeps at package.json's packageManager.
       # allowScripts there lets npm run bun's postinstall, which links the
       # binary (npm 12 skips dependencies' install scripts otherwise).
+      - name: Setup patched Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.0
+
       - name: Setup Bun
         run: |
+          node --version
           npm ci --prefix .github/bun --no-audit --no-fund
           echo "$PWD/.github/bun/node_modules/.bin" >> "$GITHUB_PATH"
 
@@ -271,6 +287,11 @@ jobs:
           persist-credentials: false
 
       # From npm, as in `storybook-tests` (the image has no unzip).
+      - name: Setup patched Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.0
+
       - name: Setup Bun
         run: |
           npm ci --prefix .github/bun --no-audit --no-fund
@@ -319,6 +340,11 @@ jobs:
           persist-credentials: false
 
       # From npm, as in `storybook-tests` (the image has no unzip).
+      - name: Setup patched Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.0
+
       - name: Setup Bun
         run: |
           npm ci --prefix .github/bun --no-audit --no-fund
@@ -349,6 +375,11 @@ jobs:
           persist-credentials: false
 
       # From npm, as in `storybook-tests` (the image has no unzip).
+      - name: Setup patched Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.0
+
       - name: Setup Bun
         run: |
           npm ci --prefix .github/bun --no-audit --no-fund
@@ -438,6 +469,12 @@ jobs:
           fi
 
       # From npm, as in `storybook-tests` (the image has no unzip).
+      - name: Setup patched Node
+        if: steps.baselines.outputs.present == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.0
+
       - name: Setup Bun
         if: steps.baselines.outputs.present == 'true'
         run: |
@@ -491,6 +528,11 @@ jobs:
           persist-credentials: false
 
       # From npm, as in `storybook-tests` (the image has no unzip).
+      - name: Setup patched Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.0
+
       - name: Setup Bun
         run: |
           npm ci --prefix .github/bun --no-audit --no-fund
@@ -570,6 +612,11 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Setup patched Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
@@ -618,6 +665,11 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Setup patched Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
@@ -657,7 +709,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: 24.24.0
 
       - name: Install dependencies
         run: bun install --frozen-lockfile

@@ -200,6 +200,11 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Setup patched Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
@@ -258,7 +263,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: 24.24.0
 
       # `changeset version` and `bun install --lockfile-only` need no install
       # scripts, which would run with this job's write token.
@@ -369,7 +374,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: 24.24.0
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
@@ -430,7 +435,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: 24.24.0
           registry-url: https://registry.npmjs.org/
 
       - name: Install dependencies
@@ -597,7 +602,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: 24.24.0
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
@@ -622,7 +627,7 @@ jobs:
           no-cache: true
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: 24
+          node-version: 24.24.0
       - run: bun install --frozen-lockfile --ignore-scripts
       - name: Build public registry for this release
         run: |
@@ -812,7 +817,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: 24.24.0
 
       # npm sbom reads the installed tree; no install scripts needed.
       - name: Install dependencies
@@ -909,7 +914,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: 24.24.0
           registry-url: https://registry.npmjs.org/
 
       - name: Install dependencies

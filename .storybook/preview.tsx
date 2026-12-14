@@ -88,7 +88,7 @@ const preview: Preview = {
     },
     layout: 'centered',
     // Blocks that every MDX page can use without importing them.
-    docs: { components: { InstallTabs } },
+    docs: { codePanel: false, components: { InstallTabs } },
     options: {
       storySort: {
         order: [

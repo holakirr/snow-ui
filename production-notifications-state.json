@@ -142,6 +142,10 @@
     "49110572915:1": {
       "sha": "c8805469d185e28da90191ed1349c350e8296615",
       "conclusion": "success"
+    },
+    "49291305235:1": {
+      "sha": "c35f08e387e8db93798778f5bac940d78f32cc2f",
+      "conclusion": "cancelled"
     }
   },
   "notifiedFailures": {
@@ -150,6 +154,12 @@
       "attempt": 1,
       "sha": "b1a5eb7e1e1988557c21494f1b4f091f243af4ac",
       "category": "readiness-or-scenarios:Verify deployed commits and run all production scenarios"
+    },
+    "0427c975928d613295f6df0777641273f8e05c202f34134d92534a72299fa19b": {
+      "runId": 49291305235,
+      "attempt": 1,
+      "sha": "c35f08e387e8db93798778f5bac940d78f32cc2f",
+      "category": "interrupted"
     }
   },
   "observerError": null,
@@ -165,7 +175,13 @@
   },
   "telegramStartedAt": "2026-10-18T12:36:34Z",
   "telegramPendingRuns": [],
-  "telegramDeliveries": {},
+  "telegramDeliveries": {
+    "0427c975928d613295f6df0777641273f8e05c202f34134d92534a72299fa19b": {
+      "status": "reserved",
+      "runId": 49291305235,
+      "attempt": 1
+    }
+  },
   "telegramCompletedRuns": {
     "39129467880:1": true,
     "39129460947:1": true,

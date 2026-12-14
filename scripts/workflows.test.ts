@@ -13,6 +13,26 @@ const workflows = readdirSync(dir)
   .map((file) => ({ file, source: readFileSync(join(dir, file), 'utf8') }))
 
 describe('workflows', () => {
+  it('selects a patched Node before running dependency tools, including inside browser images', () => {
+    const engines = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
+      .engines.node as string
+    for (const { source } of workflows) {
+      const jobs = source.split('jobs:\n')[1] ?? ''
+      for (const job of jobs.split(/^ {2}[\w-]+:\n/m)) {
+        if (!/name: Setup (?:locked )?Bun\n/.test(job)) continue
+        const node = job.match(/node-version: (\d+\.\d+\.\d+)\n/)
+        expect(
+          node,
+          'Bun job must select an explicit patched Node',
+        ).not.toBeNull()
+        expect(engines).toContain(node?.[1])
+        const install = job.search(/(?:run: bun install|npm ci --prefix)/)
+        expect(install).toBeGreaterThan(-1)
+        expect(job.indexOf('uses: actions/setup-node@')).toBeLessThan(install)
+      }
+    }
+  })
+
   it.each(workflows.filter(({ source }) => /^\s+run:/m.test(source)))(
     '$file runs its steps in bash with pipefail',
     ({ source }) => {

@@ -1,14 +1,6 @@
 'use client'
 
-import {
-  type Messages,
-  SnowUIProvider,
-  Toaster,
-  TooltipProvider,
-} from '@holakirr/snow-ui'
-import type { Locale } from 'date-fns'
-import { enUS } from 'date-fns/locale/en-US'
-import { ru } from 'date-fns/locale/ru'
+import { SnowUIProvider, Toaster, TooltipProvider } from '@holakirr/snow-ui'
 import {
   createContext,
   type ReactNode,
@@ -35,15 +27,10 @@ import { setDirection, setLanguage } from './actions'
  * The client side of the app shell. The root layout (a Server Component)
  * passes only strings — the language and the direction from the cookies —
  * and this module picks what can't cross the server/client boundary: the
- * SnowUI messages (functions for strings with values) and the date-fns
- * locale.
+ * SnowUI messages (functions for strings with values). No demo route
+ * uses a date picker, calendar or scheduler, so date-fns locales stay
+ * out of the shared client bundle.
  */
-
-const snowUI: Record<Lang, { messages?: Messages; locale: Locale }> = {
-  // English: the library's default messages.
-  en: { locale: enUS },
-  ru: { messages: ruMessages, locale: ru },
-}
 
 /* --------------------------------- Theme --------------------------------- */
 
@@ -174,11 +161,11 @@ export const Providers = ({
     [lang, dir, theme, setLang, setDir, pending],
   )
 
-  const { messages, locale } = snowUI[lang]
+  const messages = lang === 'ru' ? ruMessages : undefined
 
   return (
     <PreferencesContext value={value}>
-      <SnowUIProvider messages={messages} locale={locale} dir={dir}>
+      <SnowUIProvider messages={messages} dir={dir}>
         <TooltipProvider delayDuration={300}>
           <SettingsDataProvider>{children}</SettingsDataProvider>
           <Toaster />

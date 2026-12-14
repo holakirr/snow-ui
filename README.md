@@ -8,11 +8,11 @@ Monorepo for the React implementation of the [SnowUI design kit](https://snowui.
 
 [![Store overview with weekly revenue and searchable orders](https://raw.githubusercontent.com/holakirr/snow-ui/main/docs/admin-starter.png)](https://snow-ui.holakirr.com/?path=/docs/guides-admin-starter--docs)
 
-| | [Admin Starter](https://snow-ui.holakirr.com/?path=/docs/guides-admin-starter--docs) | [Snow UI Pro](https://pro.snow-ui.holakirr.com/) |
-| --- | --- | --- |
-| Store example | Weekly chart, searchable orders, packing filter | [Order details](https://pro.snow-ui.holakirr.com/templates/commerce/orders), products, customers and [returns](https://pro.snow-ui.holakirr.com/templates/commerce/returns) |
-| Licence | MIT, no key | [Paid licence](https://pro.snow-ui.holakirr.com/pricing) |
-| Data | Local sample orders | Mock backends to replace with your API |
+|               | [Admin Starter](https://snow-ui.holakirr.com/?path=/docs/guides-admin-starter--docs) | [Snow UI Pro](https://pro.snow-ui.holakirr.com/)                                                                                                                            |
+| ------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Store example | Weekly chart, searchable orders, packing filter                                      | [Order details](https://pro.snow-ui.holakirr.com/templates/commerce/orders), products, customers and [returns](https://pro.snow-ui.holakirr.com/templates/commerce/returns) |
+| Licence       | MIT, no key                                                                          | [Paid licence](https://pro.snow-ui.holakirr.com/pricing)                                                                                                                    |
+| Data          | Local sample orders                                                                  | Mock backends to replace with your API                                                                                                                                      |
 
 In a React 19 TypeScript project with shadcn initialized, [load the Snow UI styles](https://snow-ui.holakirr.com/?path=/docs/guides-getting-started--docs) and install the starter:
 

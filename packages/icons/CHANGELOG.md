@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.5
+
+### Patch Changes
+
+- [#315](https://github.com/holakirr/snow-ui/pull/315) [`784adf1`](https://github.com/holakirr/snow-ui/commit/784adf10de8762983473d953919aaf9fa3cb4af9) Thanks [@holakirr](https://github.com/holakirr)! - Update UI primitive dependencies and tailwind-merge fixes, and refresh the package build tooling.
+
+  Preserve search text when Escape cancels an IME composition.
+
 ## 2.2.4
 
 ### Patch Changes

@@ -177,9 +177,10 @@
   "telegramPendingRuns": [],
   "telegramDeliveries": {
     "0427c975928d613295f6df0777641273f8e05c202f34134d92534a72299fa19b": {
-      "status": "reserved",
+      "status": "sent",
       "runId": 49291305235,
-      "attempt": 1
+      "attempt": 1,
+      "messageId": 6
     }
   },
   "telegramCompletedRuns": {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.3.12
+
+### Patch Changes
+
+- [#328](https://github.com/holakirr/snow-ui/pull/328) [`be81a7b`](https://github.com/holakirr/snow-ui/commit/be81a7beb483b56cd0058ae2a9b6119075a47978) Thanks [@holakirr](https://github.com/holakirr)! - Add React dashboard and shadcn installation guides for the free Admin Starter.
+
 ## 5.3.11
 
 ### Patch Changes

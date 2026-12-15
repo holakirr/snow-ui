@@ -1,13 +1,16 @@
 'use client'
 
 import {
+  Button,
   Card,
+  Input,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
+  Tag,
 } from '@holakirr/snow-ui'
 import { useState } from 'react'
 import './AdminStarter.css'
@@ -61,23 +64,27 @@ export function AdminStarter() {
         </strong>
         <nav aria-label="Store">
           {['Overview', 'Orders'].map((tab) => (
-            <button
+            <Button
+              size="md"
               type="button"
+              variant={tab === view ? 'filled' : 'borderless'}
               key={tab}
               aria-pressed={tab === view}
               onClick={() => setView(tab)}
             >
               {tab}
-            </button>
+            </Button>
           ))}
         </nav>
-        <button
+        <Button
+          size="md"
           type="button"
+          variant="gray"
           aria-pressed={dark}
           onClick={() => setDark(!dark)}
         >
           Dark mode
-        </button>
+        </Button>
       </header>
       <section aria-label="Store dashboard">
         {view === 'Overview' && (
@@ -126,7 +133,8 @@ export function AdminStarter() {
           </small>
         </div>
         <div className="ss-tools">
-          <input
+          <Input
+            className="ss-search"
             type="search"
             aria-label="Search orders"
             placeholder="Product or order number"
@@ -160,7 +168,10 @@ export function AdminStarter() {
                   <TableCell>#{o.id}</TableCell>
                   <TableCell>{o.item}</TableCell>
                   <TableCell>
-                    <span data-state-name={o.status}>{o.status}</span>
+                    <Tag
+                      label={o.status}
+                      state={o.status === 'Packing' ? 'active' : 'static'}
+                    />
                   </TableCell>
                   <TableCell>${o.amount}</TableCell>
                 </TableRow>
@@ -171,15 +182,17 @@ export function AdminStarter() {
         {!rows.length && (
           <p>
             No matching orders.{' '}
-            <button
+            <Button
+              size="md"
               type="button"
               onClick={() => {
                 setFilter('All')
                 setQuery('')
               }}
+              variant="outline"
             >
               Clear filters
-            </button>
+            </Button>
           </p>
         )}
       </section>

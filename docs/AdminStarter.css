@@ -1,28 +1,18 @@
 .snow-starter {
-  --ss-page: #f5f6f8;
-  --ss-panel: white;
-  --ss-ink: #192633;
-  --ss-border: #dce1e6;
-  --ss-green: #076957;
   position: relative;
   color-scheme: light;
   container-type: inline-size;
-  background: var(--ss-page);
-  color: var(--ss-ink);
+  background: var(--color-background-1);
+  color: var(--color-black);
   font:
-    14px / 1.5 system-ui,
+    14px / 1.5 var(--font-sans),
     sans-serif;
-  border: 1px solid var(--ss-border);
+  border: 1px solid var(--color-black-10);
   border-radius: 20px;
   overflow: hidden;
   text-align: start;
 }
 .snow-starter[data-theme="dark"] {
-  --ss-page: #111519;
-  --ss-panel: #1d2329;
-  --ss-ink: #eff4f8;
-  --ss-border: #39434a;
-  --ss-green: #83ecd2;
   color-scheme: dark;
 }
 .snow-starter * {
@@ -36,38 +26,27 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: 165px;
-  background: var(--ss-panel);
+  background: var(--color-background-2);
 }
 .snow-starter :where(header) strong {
   font-size: 19px;
   padding-inline: 8px;
 }
 .snow-starter header strong span {
-  color: var(--ss-green);
+  color: var(--color-primary);
 }
 .snow-starter nav {
   display: grid;
   gap: 6px;
 }
-.snow-starter :is(button, input, select) {
-  background: var(--ss-panel);
-  color: var(--ss-ink);
+.snow-starter select {
+  background: var(--color-background-2);
+  color: var(--color-black);
   font: inherit;
-  border: 1px solid var(--ss-border);
+  border: 1px solid var(--color-black-10);
   border-radius: 10px;
   padding: 9px 12px;
   min-width: 0;
-}
-.snow-starter button {
-  cursor: pointer;
-  text-align: start;
-}
-.snow-starter button:hover {
-  border-color: var(--ss-green);
-}
-.snow-starter button[aria-pressed="true"] {
-  background: #b4edda;
-  color: #12382d;
 }
 .snow-starter section {
   margin-left: 165px;
@@ -83,12 +62,13 @@
   justify-content: space-between;
   gap: 8px;
 }
-.snow-starter input {
+.snow-starter .ss-search {
+  min-width: 0;
   flex: 1;
 }
 .snow-starter h2 {
-  color: var(--ss-ink);
-  font: bold 22px / 1.3 system-ui;
+  color: var(--color-black);
+  font: bold 22px / 1.3 var(--font-sans);
   margin: 0;
   padding: 0;
   border: 0;
@@ -103,16 +83,16 @@
 }
 .ss-stats > :where(div) {
   display: block;
-  color: #182934;
-  background: #dceaff;
+  color: var(--color-static-black);
+  background: var(--color-color-1);
   padding: clamp(10px, 2cqw, 24px);
   border-radius: 16px;
 }
 .ss-stats > :where(div):first-child {
-  background: #b4edda;
+  background: var(--color-color-2);
 }
 .ss-stats > :where(div):last-child {
-  background: #ffe5c7;
+  background: var(--color-color-2);
 }
 .ss-stats strong {
   display: block;
@@ -120,7 +100,7 @@
 }
 .snow-starter figure,
 .ss-scroll {
-  background: var(--ss-panel);
+  background: var(--color-background-2);
   border-radius: 16px;
   padding: 16px;
   margin: 0;
@@ -146,29 +126,18 @@
 .ss-chart i {
   width: 68%;
   max-width: 54px;
-  background: var(--ss-green);
+  background: var(--color-indigo);
   border-radius: 6px 6px 2px 2px;
 }
 .snow-starter :is(th, td) {
   white-space: nowrap;
-  color: var(--ss-ink);
+  color: var(--color-black);
   text-align: start;
   padding: 10px;
-  border-bottom: 1px solid var(--ss-border);
+  border-bottom: 1px solid var(--color-black-10);
 }
 .snow-starter :is(td, th):last-child {
   text-align: end;
-}
-.snow-starter [data-state-name] {
-  color: #145344;
-  background: #d5f7ea;
-  padding: 4px 8px;
-  border-radius: 20px;
-  font-size: 12px;
-}
-.snow-starter [data-state-name="Packing"] {
-  color: #673706;
-  background: #ffe5c7;
 }
 @container (max-width: 740px) {
   .snow-starter header {
@@ -195,5 +164,35 @@
   .snow-starter figure,
   .ss-scroll {
     padding: 10px;
+  }
+}
+@container (max-width: 460px) {
+  .snow-starter .ss-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .snow-starter .ss-search {
+    width: 100%;
+  }
+}
+.snow-starter .ss-search input::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+@container (max-width: 460px) {
+  .snow-starter :is(th, td) {
+    padding: 9px 2px;
+    font-size: 12px;
+  }
+  .snow-starter :is(th, td):nth-child(2) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .snow-starter table {
+    width: 100%;
+    min-width: 0;
+  }
+  .snow-starter .ss-scroll {
+    padding: 6px;
   }
 }

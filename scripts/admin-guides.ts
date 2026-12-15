@@ -1,4 +1,7 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { Button } from '../packages/ui/src/components/Button'
 
 const site = 'https://snow-ui.holakirr.com'
 const output = new URL('../storybook-static/', import.meta.url)
@@ -9,6 +12,18 @@ const image = '/admin-starter.png'
 const source =
   'https://github.com/holakirr/snow-ui/blob/main/docs/AdminStarter.tsx'
 const pro = 'https://pro.snow-ui.holakirr.com/react'
+const action = (label: string) =>
+  renderToStaticMarkup(
+    createElement(
+      Button,
+      { asChild: true, variant: 'filled', size: 'lg', label },
+      createElement('a', { className: 'primary', href: demo }),
+    ),
+  )
+copyFileSync(
+  new URL('../packages/ui/dist/index.css', import.meta.url),
+  new URL('snow-ui.css', output),
+)
 const pages = [
   {
     path: starter,
@@ -16,11 +31,12 @@ const pages = [
     description:
       'Try a store dashboard with weekly revenue, searchable orders and dark mode. Install the editable React 19 component and CSS for free under MIT.',
     content: `
-      <div class="actions"><a class="primary" href="${demo}">Try the dashboard</a><a href="${install}">Install with shadcn →</a></div>
-      <a href="${demo}"><img width="1220" height="944" src="${image}" alt="Open the interactive demo of the Atelier dashboard with a weekly chart and seven orders"></a>
+      <div class="actions">${action('Try the dashboard')}<a href="${install}">Install with shadcn →</a></div>
+      <a href="${demo}"><img width="1000" height="932" src="${image}" alt="Open the interactive demo of the Atelier dashboard with a weekly chart and seven orders"></a>
       <h2>Find the order for a canvas tote</h2>
       <p>In the <a href="${demo}">live demo</a>, select <strong>Packing</strong> and search for <strong>1084</strong>. The table narrows to a $56 order. Revenue stays at $765 because the chart covers the whole week. Switch to Orders to focus on the packing queue.</p>
       <h2>What you can change</h2>
+      <p>The dashboard uses Snow UI’s Button for navigation, Input for search, Tag for order status, Card for totals and Table for orders. Switch on dark mode in the demo to see how the same components adapt.</p>
       <p>The <a href="${source}">React source</a> keeps the seven sample orders in one array. Replace it with a week of your own data or use the filtered rows to calculate a separate subtotal. No account or licence key is required.</p>
       <h2>When you need more screens</h2>
       <p>The free starter covers a single store. Snow UI Pro offers separate paid templates for an <a href="${pro}/commerce">ecommerce dashboard with returns</a> and a <a href="${pro}/crm">React CRM dashboard with deals and contacts</a>. Both demos use sample data. You connect your own backend.</p>`,
@@ -31,7 +47,7 @@ const pages = [
     description:
       'Add Snow UI Admin Starter to a React 19 TypeScript project. The shadcn CLI installs the library and copies two files you can edit.',
     content: `
-      <div class="actions"><a class="primary" href="${demo}">Open live example</a><a href="${starter}">Dashboard overview →</a></div>
+      <div class="actions">${action('Open live example')}<a href="${starter}">Dashboard overview →</a></div>
       <h2>1. Add the dashboard</h2>
       <p>Start in a project with <a href="https://ui.shadcn.com/docs/installation">shadcn configured</a>. Run this from the directory containing <code>components.json</code>.</p>
       <pre><code>npx shadcn@latest add ${site}/admin-starter.json</code></pre>
@@ -71,20 +87,21 @@ for (const { path, title, description, content } of pages) {
 <meta property="og:type" content="website">
 <meta property="og:url" content="${site}${path}">
 <meta property="og:image" content="${site}${image}">
+<link rel="stylesheet" href="/snow-ui.css">
 <style>
-body{margin:auto;max-width:980px;padding:24px clamp(16px,5vw,64px) 72px;font:18px/1.6 system-ui;color:#162e2c;background:#fafcfb;overflow-wrap:anywhere}
+body{margin:auto;max-width:980px;padding:24px clamp(16px,5vw,64px) 72px;font:18px/1.6 var(--font-sans);color:var(--color-black);background:var(--color-background-1);overflow-wrap:anywhere}
 nav,.actions{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
-nav{justify-content:space-between;border-bottom:1px solid #d5e4de;padding-bottom:20px;font-size:16px}
-a{color:#006452;text-underline-offset:4px}nav a:first-child{font-weight:750;text-decoration:none}
-h1,h2{line-height:1.08;letter-spacing:-.04em;text-wrap:balance}
+nav{justify-content:space-between;border-bottom:1px solid var(--color-black-10);padding-bottom:20px;font-size:16px}
+a:not(.primary){color:inherit;text-decoration:underline;text-underline-offset:4px}nav a:first-child{font-weight:750;text-decoration:none}
+h1,h2{font-weight:600;line-height:1.08;letter-spacing:-.04em;text-wrap:balance}
 h1{font-size:clamp(36px,6vw,68px);margin:56px 0 20px}
 h2{font-size:clamp(26px,4vw,36px);margin:44px 0 12px}
-p{max-width:68ch;margin:12px 0}main>p:first-of-type{font-size:1.12em;color:#405854}
+p{max-width:68ch;margin:12px 0}main>p:first-of-type{font-size:1.12em;color:var(--color-black-80)}
 .actions{margin:28px 0 36px;font-size:16px;font-weight:600}
-.primary{padding:12px 20px;border-radius:12px;color:white;background:#066454;text-decoration:none}
-img{box-sizing:border-box;width:100%;height:auto;border-radius:18px;border:1px solid #d5e4de}
-pre{background:#102e2a;color:#def6eb;border-radius:14px;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere}
-code{font-size:.88em}
+.primary{text-decoration:none}
+img{box-sizing:border-box;width:100%;height:auto;border-radius:18px;border:1px solid var(--color-black-10)}
+pre{background:var(--color-background-2);color:var(--color-black);border-radius:14px;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere}
+strong{font-weight:600}code{font-size:.88em}
 </style></head>
 <body><nav><a href="/">✳ Snow UI</a><a href="${source}">Source on GitHub ↗</a></nav>
 <main><h1>${title}</h1><p>${description}</p>${content}</main></body></html>`,

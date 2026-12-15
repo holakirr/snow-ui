@@ -1,8 +1,7 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-
-import { Button } from '@holakirr/snow-ui'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { Button } from '../packages/ui/src/components/Button'
 
 const site = 'https://snow-ui.holakirr.com'
 const output = new URL('../storybook-static/', import.meta.url)

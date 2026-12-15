@@ -115,3 +115,17 @@ ${['/', ...pages.map((p) => p.path)].map((path) => `<url><loc>${site}${path}</lo
 </urlset>
 `,
 )
+writeFileSync(
+  new URL('googlee6926c6eeba32fcd.html', output),
+  'google-site-verification: googlee6926c6eeba32fcd.html\n',
+)
+writeFileSync(
+  new URL('yandex_dde5698f35cd3232.html', output),
+  `<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+    <body>Verification: dde5698f35cd3232</body>
+</html>
+`,
+)

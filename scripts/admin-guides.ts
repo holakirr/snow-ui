@@ -34,10 +34,10 @@ const pages = [
       <div class="actions">${action('Try the dashboard')}<a href="${install}">Install with shadcn →</a></div>
       <a href="${demo}"><img width="1000" height="932" src="${image}" alt="Open the interactive demo of the Atelier dashboard with a weekly chart and seven orders"></a>
       <h2>Find the order for a canvas tote</h2>
-      <p>In the <a href="${demo}">live demo</a>, select <strong>Packing</strong> and search for <strong>1084</strong>. The table narrows to a $56 order. Revenue stays at $765 because the chart covers the whole week. Switch to Orders to focus on the packing queue.</p>
+      <p>In the <a href="${demo}">live demo</a>, select <strong>Packing</strong> and search for <strong>1084</strong>. The table shows one order and a $56 subtotal. Revenue stays at $765 because the chart covers the whole week. Switch to Orders to focus on the packing queue.</p>
       <h2>What you can change</h2>
       <p>The dashboard uses Snow UI’s Button for navigation, Input for search, Tag for order status, Card for totals and Table for orders. Switch on dark mode in the demo to see how the same components adapt.</p>
-      <p>The <a href="${source}">React source</a> keeps the seven sample orders in one array. Replace it with a week of your own data or use the filtered rows to calculate a separate subtotal. No account or licence key is required.</p>
+      <p>The <a href="${source}">React source</a> keeps the seven sample orders in one array. The subtotal sums the visible rows. The chart uses all seven orders. No account or licence key is required.</p>
       <h2>When you need more screens</h2>
       <p>The free starter covers a single store. Snow UI Pro offers separate paid templates for an <a href="${pro}/commerce">ecommerce dashboard with returns</a> and a <a href="${pro}/crm">React CRM dashboard with deals and contacts</a>. Both demos use sample data. You connect your own backend.</p>`,
   },

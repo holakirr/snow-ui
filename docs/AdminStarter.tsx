@@ -129,7 +129,10 @@ export function AdminStarter() {
         <div className="ss-line">
           <h2>Orders</h2>
           <small role="status">
-            {rows.length} of {orders.length} orders
+            <span>
+              {rows.length} of {orders.length} orders
+            </span>
+            <span>Subtotal: ${total(rows)}</span>
           </small>
         </div>
         <div className="ss-tools">

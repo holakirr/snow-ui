@@ -1,7 +1,7 @@
 {
   "name": "@holakirr/snow-ui",
   "private": false,
-  "version": "5.3.13",
+  "version": "5.3.14",
   "type": "module",
   "main": "./dist/index.cjs",
   "types": "./dist/index.d.cts",

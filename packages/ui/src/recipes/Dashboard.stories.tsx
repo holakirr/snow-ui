@@ -570,7 +570,7 @@ const meta = {
   component: Dashboard,
   decorators: [
     (Story) => (
-      <div className="max-lg:relative max-lg:overflow-x-auto">
+      <div className="max-lg:relative max-lg:max-h-dvh max-lg:overflow-auto">
         <Story />
       </div>
     ),

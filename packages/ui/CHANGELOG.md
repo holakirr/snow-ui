@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.3.13
+
+### Patch Changes
+
+- [#332](https://github.com/holakirr/snow-ui/pull/332) [`e3a63b3`](https://github.com/holakirr/snow-ui/commit/e3a63b3ad7ad87096f4afc7ed3165eda6334f3d5) Thanks [@holakirr](https://github.com/holakirr)! - Show the subtotal of filtered orders in Admin Starter while keeping weekly revenue unchanged.
+
 ## 5.3.12
 
 ### Patch Changes

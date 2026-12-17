@@ -2,4 +2,4 @@
 "@holakirr/snow-ui": patch
 ---
 
-Align the CRM Starter stage selector and give its arrow and focus outline consistent spacing.
+Keep calendars, select lists and nested menus within narrow screens. Wrap breadcrumbs and align the native selectors in both starters.

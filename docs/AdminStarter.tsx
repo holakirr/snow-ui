@@ -144,15 +144,17 @@ export function AdminStarter() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-          <select
-            aria-label="Order status"
-            value={filter}
-            onChange={(e) => setFilter(e.target.value)}
-          >
-            {['All', 'Packing', 'Shipped'].map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
+          <div className="ss-status">
+            <select
+              aria-label="Order status"
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
+            >
+              {['All', 'Packing', 'Shipped'].map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+          </div>
         </div>
         <div className="ss-scroll">
           <Table aria-label="Weekly orders">

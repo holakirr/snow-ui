@@ -34,7 +34,7 @@ const BreadcrumbList: FC<BreadcrumbListProps> = ({ className, ...props }) => (
   <ol
     className={twMerge(
       // Figma Breadcrumb: a Group with gap 4 and 12 Regular items.
-      'flex items-center gap-1 break-words text-12',
+      'flex flex-wrap items-center gap-1 [overflow-wrap:anywhere] text-12',
       className,
     )}
     {...props}

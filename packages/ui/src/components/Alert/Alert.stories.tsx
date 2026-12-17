@@ -138,8 +138,8 @@ export const WithActions: Story = {
   },
   render: (args) => (
     <div className="flex flex-col gap-3">
-      <Alert {...args} />
-      <Alert {...args} className="w-72" />
+      <Alert {...args} className="w-[28rem] max-w-full" />
+      <Alert {...args} className="w-72 max-w-full" />
     </div>
   ),
   play: async ({ args, canvas, userEvent }) => {
@@ -153,9 +153,15 @@ export const WithActions: Story = {
       ).getBoundingClientRect()
 
     // Next to the text when there is room, under it when there isn't.
-    await expect(wideUpgrade.getBoundingClientRect().left).toBeGreaterThan(
-      title(wide).right,
-    )
+    if (wide.clientWidth === narrow.clientWidth) {
+      await expect(wideUpgrade.getBoundingClientRect().top).toBeGreaterThan(
+        title(wide).bottom,
+      )
+    } else {
+      await expect(wideUpgrade.getBoundingClientRect().left).toBeGreaterThan(
+        title(wide).right,
+      )
+    }
     await expect(narrowUpgrade.getBoundingClientRect().top).toBeGreaterThan(
       title(narrow).bottom,
     )

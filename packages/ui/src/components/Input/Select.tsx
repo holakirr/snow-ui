@@ -178,7 +178,7 @@ const SelectContent: FC<SelectContentProps> = ({
           'p-0',
           popoverAnimationClasses,
           position === 'popper' &&
-            'data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1',
+            'max-h-[min(24rem,calc(var(--radix-select-content-available-height)_-_4px))] max-w-(--radix-select-content-available-width) data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1',
           className,
         )}
         position={position}
@@ -191,7 +191,7 @@ const SelectContent: FC<SelectContentProps> = ({
             popoverScrollClasses,
             selectViewportScrollbarClasses,
             position === 'popper' &&
-              'h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]',
+              'h-[var(--radix-select-trigger-height)] w-full min-w-[min(var(--radix-select-trigger-width),var(--radix-select-content-available-width))]',
           )}
         >
           {children}

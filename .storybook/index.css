@@ -20,3 +20,17 @@
   font-weight: normal;
   font-style: normal;
 }
+
+/* Keep wide example matrices scrollable inside the preview on phones. */
+@media (max-width: 767px) {
+  #storybook-root,
+  #storybook-root [data-story-frame],
+  #storybook-root [data-story-frame] > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  #storybook-root [data-story-frame] {
+    padding: 8px;
+    overflow-x: auto;
+  }
+}

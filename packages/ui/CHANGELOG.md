@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.3.14
+
+### Patch Changes
+
+- [#335](https://github.com/holakirr/snow-ui/pull/335) [`daa9c02`](https://github.com/holakirr/snow-ui/commit/daa9c02db8ba043cbcbec50703ffa520a305870d) Thanks [@holakirr](https://github.com/holakirr)! - Add a free React CRM Starter with stage changes, contact search and filtered pipeline totals.
+
 ## 5.3.13
 
 ### Patch Changes

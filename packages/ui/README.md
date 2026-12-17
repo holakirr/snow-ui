@@ -5,6 +5,10 @@ Build your design using [it](https://www.figma.com/community/file/13011346853020
 
 [Storybook](https://snow-ui.holakirr.com)
 
+## Snow UI CRM Starter
+
+[Try the free React CRM board](https://snow-ui.holakirr.com/react-crm-dashboard/). Search contacts, move deals between stages and track open and won totals.
+
 ## Snow UI Admin Starter
 
 [![Store overview with weekly revenue and searchable orders](https://raw.githubusercontent.com/holakirr/snow-ui/main/docs/admin-starter.png)](https://snow-ui.holakirr.com/?path=/docs/guides-admin-starter--docs)

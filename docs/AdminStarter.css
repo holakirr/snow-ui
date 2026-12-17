@@ -73,6 +73,14 @@
   padding: 0;
   border: 0;
 }
+.snow-starter .ss-line {
+  flex-wrap: wrap;
+}
+.snow-starter small[role="status"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
 .snow-starter small {
   font-size: 12px;
 }

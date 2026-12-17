@@ -63,14 +63,49 @@
 .snow-crm p {
   margin: 4px 0 16px;
 }
-.snow-crm select {
+.snow-crm .sc-stage {
+  position: relative;
   width: 100%;
+  min-width: 0;
+}
+.snow-crm .sc-stage::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 14px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.snow-crm select {
+  display: block;
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
   font: inherit;
   color: var(--color-black);
   background: var(--color-background-1);
   border: 1px solid var(--color-black-10);
   border-radius: 8px;
-  padding: 8px;
+  padding-block: 8px;
+  padding-inline: 12px 36px;
+}
+.snow-crm select:focus {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  .snow-crm select {
+    appearance: auto;
+    padding-inline-end: 8px;
+  }
+  .snow-crm .sc-stage::after {
+    display: none;
+  }
 }
 @container (max-width: 740px) {
   .snow-crm .sc-board {

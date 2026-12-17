@@ -225,9 +225,10 @@
       "messageId": 7
     },
     "ba86e3d6cc77daeac50ca74233baeac36864a0217a615eeb06c2eee7be60eb24": {
-      "status": "reserved",
+      "status": "sent",
       "runId": 50104448685,
-      "attempt": 1
+      "attempt": 1,
+      "messageId": 8
     }
   },
   "telegramCompletedRuns": {

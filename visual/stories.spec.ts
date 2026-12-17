@@ -273,7 +273,9 @@ test.describe('Narrow previews', () => {
       await expect(field).toHaveValue(value)
       expect(
         await field.evaluate(
-          (e) => e.offsetWidth === e.parentElement?.clientWidth,
+          (e) =>
+            e instanceof HTMLSelectElement &&
+            e.offsetWidth === e.parentElement?.clientWidth,
         ),
       ).toBe(true)
     })

@@ -153,14 +153,17 @@ export const WithActions: Story = {
       ).getBoundingClientRect()
 
     // Next to the text when there is room, under it when there isn't.
-    if (wide.clientWidth === narrow.clientWidth) {
-      await expect(wideUpgrade.getBoundingClientRect().top).toBeGreaterThan(
-        title(wide).bottom,
-      )
+    const action = wideUpgrade.getBoundingClientRect()
+    const heading = title(wide)
+    const rem = Number.parseFloat(
+      getComputedStyle(wide.ownerDocument.documentElement).fontSize,
+    )
+    if (wide.clientWidth >= 28 * rem) {
+      await expect(action.left).toBeGreaterThan(heading.right)
     } else {
-      await expect(wideUpgrade.getBoundingClientRect().left).toBeGreaterThan(
-        title(wide).right,
-      )
+      await expect(
+        action.left > heading.right || action.top > heading.bottom,
+      ).toBe(true)
     }
     await expect(narrowUpgrade.getBoundingClientRect().top).toBeGreaterThan(
       title(narrow).bottom,

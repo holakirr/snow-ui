@@ -942,7 +942,7 @@ function Calendar({
               monthsClassName,
             ),
             month: twMerge(
-              'flex w-[328px] max-w-full min-w-0 flex-col',
+              'flex w-max max-w-full min-w-0 flex-col',
               monthClassName,
             ),
             month_caption: twMerge(
@@ -966,7 +966,10 @@ function Calendar({
             dropdown: twMerge(rdpClassNames.dropdown, 'cursor-pointer'),
             // Replaces rdp-chevron, whose accent fill would make it blue.
             chevron: 'fill-current',
-            month_grid: twMerge('mt-4 w-full table-fixed', monthGridClassName),
+            month_grid: twMerge(
+              'mt-4 w-[328px] max-w-full table-fixed',
+              monthGridClassName,
+            ),
             weekdays: twMerge(
               'grid grid-cols-7 h-[38px] items-center',
               weekdaysClassName,

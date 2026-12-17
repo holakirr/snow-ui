@@ -166,6 +166,10 @@
     "50053181157:1": {
       "sha": "d47f9038d586ddf16003db7b0e4a1b6bc799f926",
       "conclusion": "success"
+    },
+    "50104448685:1": {
+      "sha": "23c7cd2ce75b5c36583b91f465ea660c4aff790f",
+      "conclusion": "failure"
     }
   },
   "notifiedFailures": {
@@ -186,6 +190,12 @@
       "attempt": 1,
       "sha": "06716c07a281f1b958e7ec4203620c1b6cf8f6fa",
       "category": "scenario-results"
+    },
+    "ba86e3d6cc77daeac50ca74233baeac36864a0217a615eeb06c2eee7be60eb24": {
+      "runId": 50104448685,
+      "attempt": 1,
+      "sha": "23c7cd2ce75b5c36583b91f465ea660c4aff790f",
+      "category": "readiness-or-scenarios:Verify deployed commits and run all production scenarios"
     }
   },
   "observerError": null,
@@ -213,6 +223,11 @@
       "runId": 49306964469,
       "attempt": 1,
       "messageId": 7
+    },
+    "ba86e3d6cc77daeac50ca74233baeac36864a0217a615eeb06c2eee7be60eb24": {
+      "status": "reserved",
+      "runId": 50104448685,
+      "attempt": 1
     }
   },
   "telegramCompletedRuns": {

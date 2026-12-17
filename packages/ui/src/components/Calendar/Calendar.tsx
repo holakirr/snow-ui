@@ -539,9 +539,13 @@ const CalendarMonthGrid: CustomComponents['MonthGrid'] = ({
 
   if (navView !== 'years') {
     return (
-      <table className={className} {...props}>
-        {children}
-      </table>
+      // WebKit can ignore percentage max-width on fixed-layout tables.
+      // Let a flex item size the grid and keep the table at 100% inside it.
+      <div className="w-[328px] max-w-full">
+        <table className={twMerge('w-full', className)} {...props}>
+          {children}
+        </table>
+      </div>
     )
   }
 
@@ -669,7 +673,10 @@ const CalendarYearGrid = ({
       id={yearViewId}
       role="grid"
       aria-label={`${from} - ${to}`}
-      className={twMerge('flex flex-col gap-y-2', className)}
+      className={twMerge(
+        'flex w-[328px] max-w-full flex-col gap-y-2',
+        className,
+      )}
       {...props}
     >
       {rows.map((row) => (
@@ -966,10 +973,7 @@ function Calendar({
             dropdown: twMerge(rdpClassNames.dropdown, 'cursor-pointer'),
             // Replaces rdp-chevron, whose accent fill would make it blue.
             chevron: 'fill-current',
-            month_grid: twMerge(
-              'mt-4 w-[328px] max-w-full table-fixed',
-              monthGridClassName,
-            ),
+            month_grid: twMerge('mt-4 table-fixed', monthGridClassName),
             weekdays: twMerge(
               'grid grid-cols-7 h-[38px] items-center',
               weekdaysClassName,

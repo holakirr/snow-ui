@@ -90,7 +90,7 @@ export const Default: Story = {
       />
     )
   },
-  play: async ({ canvas, userEvent, step }) => {
+  play: async ({ canvas, canvasElement, userEvent, step }) => {
     const grid = () => canvas.getByRole('grid')
     const cell = (label: RegExp) =>
       canvas.getByRole('button', { name: label }).closest('[role="gridcell"]')
@@ -100,6 +100,24 @@ export const Default: Story = {
       'aria-selected',
       'true',
     )
+
+    await step('the Sunday column fits a narrow host', async () => {
+      const original = canvasElement.style.width
+      try {
+        canvasElement.style.width = '320px'
+        const sunday = cell(/January 5th, 2025/)
+        const bounds = canvasElement.getBoundingClientRect()
+        await expect(sunday).toBeVisible()
+        await expect(grid().getBoundingClientRect().right).toBeLessThanOrEqual(
+          bounds.right,
+        )
+        await expect(sunday?.getBoundingClientRect().right).toBeLessThanOrEqual(
+          bounds.right,
+        )
+      } finally {
+        canvasElement.style.width = original
+      }
+    })
 
     await step('Next and Previous change the month', async () => {
       await userEvent.click(canvas.getByRole('button', { name: /next month/i }))

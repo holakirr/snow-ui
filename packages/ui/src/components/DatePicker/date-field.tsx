@@ -434,7 +434,7 @@ export const DateField = ({
     <div
       ref={container}
       data-slot="date-picker-top-area"
-      className="relative flex min-h-14 items-center gap-2 px-4 py-4 text-14 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-[0.5px] after:bg-black-10"
+      className="relative flex min-h-14 flex-wrap items-center gap-2 px-4 py-4 text-14 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-[0.5px] after:bg-black-10"
       onPointerDown={(event: PointerEvent<HTMLDivElement>) => {
         if ((event.target as Element).closest('[role="spinbutton"]')) return
         event.preventDefault()

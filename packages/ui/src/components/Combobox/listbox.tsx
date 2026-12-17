@@ -722,7 +722,7 @@ export const ComboboxPopup = ({
         // Keep the focus (and the caret) in the field, also on the scrollbar.
         onMouseDown={(event) => event.preventDefault()}
         className={twMerge(
-          'z-50 flex max-h-[min(22rem,var(--radix-popover-content-available-height,22rem))] w-(--radix-popover-trigger-width) min-w-[8rem] flex-col overflow-hidden outline-none',
+          'z-50 flex max-h-[min(22rem,var(--radix-popover-content-available-height,22rem))] w-(--radix-popover-trigger-width) max-w-(--radix-popover-content-available-width) min-w-[8rem] flex-col overflow-hidden outline-none',
           popoverSurfaceClasses,
           // The padding is on the list, so it scrolls inside it.
           'p-0',

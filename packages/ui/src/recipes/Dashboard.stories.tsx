@@ -551,7 +551,7 @@ const Dashboard = ({ searchOpen }: { searchOpen?: boolean }) => {
   const [showRightSidebar, setShowRightSidebar] = useState(true)
 
   return (
-    <SidebarProvider className="bg-background-1 text-black">
+    <SidebarProvider className="bg-background-1 text-black max-lg:min-w-[1024px]">
       <DashboardSidebar />
       <main className="flex min-w-0 flex-1 flex-col">
         <DashboardHeader
@@ -568,6 +568,13 @@ const Dashboard = ({ searchOpen }: { searchOpen?: boolean }) => {
 const meta = {
   title: 'Recipes/Dashboard',
   component: Dashboard,
+  decorators: [
+    (Story) => (
+      <div className="max-lg:relative max-lg:max-h-dvh max-lg:overflow-auto">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: {
     layout: 'fullscreen',
     storyWrapper: false,

@@ -127,30 +127,32 @@ export function CrmStarter() {
                       <span>{sum([deal])}</span>
                     </div>
                     <p>{deal.contact}</p>
-                    <select
-                      ref={(node) => {
-                        if (node && moved.current === deal.id) {
-                          moved.current = null
-                          node.focus()
-                        }
-                      }}
-                      aria-label={`Stage for ${deal.company}`}
-                      value={deal.stage}
-                      onChange={(e) => {
-                        const next = stages.find((s) => s === e.target.value)
-                        if (!next) return
-                        moved.current = deal.id
-                        setDeals((current) =>
-                          current.map((d) =>
-                            d.id === deal.id ? { ...d, stage: next } : d,
-                          ),
-                        )
-                      }}
-                    >
-                      {stages.map((s) => (
-                        <option key={s}>{s}</option>
-                      ))}
-                    </select>
+                    <div className="sc-stage">
+                      <select
+                        ref={(node) => {
+                          if (node && moved.current === deal.id) {
+                            moved.current = null
+                            node.focus()
+                          }
+                        }}
+                        aria-label={`Stage for ${deal.company}`}
+                        value={deal.stage}
+                        onChange={(e) => {
+                          const next = stages.find((s) => s === e.target.value)
+                          if (!next) return
+                          moved.current = deal.id
+                          setDeals((current) =>
+                            current.map((d) =>
+                              d.id === deal.id ? { ...d, stage: next } : d,
+                            ),
+                          )
+                        }}
+                      >
+                        {stages.map((s) => (
+                          <option key={s}>{s}</option>
+                        ))}
+                      </select>
+                    </div>
                   </Card>
                 ))}
               </section>

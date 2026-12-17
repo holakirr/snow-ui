@@ -434,7 +434,13 @@ const DropdownMenuSubContent: FC<DropdownMenuSubContentProps> = ({
       // For a submenu you put in a `DropdownMenuPortal`.
       data-theme={theme}
       data-contrast={contrast}
-      className={twMerge(dropdownMenuContentStyles, className)}
+      className={twMerge(
+        dropdownMenuContentStyles,
+        // Radix keeps a submenu on the opening side even if neither side
+        // fits. Overlap the parent only by the missing width.
+        'max-w-[calc(100vw-1rem)] data-[side=right]:translate-x-[min(0px,calc(var(--radix-dropdown-menu-content-available-width)_-_100%_-_4px))] data-[side=left]:translate-x-[max(0px,calc(100%_+_4px_-_var(--radix-dropdown-menu-content-available-width)))]',
+        className,
+      )}
       {...props}
     >
       {/* The parent menu's search doesn't filter a submenu. */}

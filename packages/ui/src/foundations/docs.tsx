@@ -772,7 +772,7 @@ export const ContrastPage = () => (
           </>
         }
       >
-        <div data-contrast={contrast} className="grid grid-cols-2 gap-6">
+        <div data-contrast={contrast} className="grid gap-6 sm:grid-cols-2">
           <ContrastSample theme="light" />
           <ContrastSample theme="dark" />
         </div>

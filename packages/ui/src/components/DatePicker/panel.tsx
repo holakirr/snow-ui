@@ -505,7 +505,10 @@ export const DatePickerPanel = ({
     <OpenMonths.Provider value={() => switchView('months', true)}>
       <div
         data-slot="date-picker-panel"
-        className={twMerge(calendarSurfaceClassName, 'flex flex-col')}
+        className={twMerge(
+          calendarSurfaceClassName,
+          'flex max-h-[var(--radix-popover-content-available-height,calc(100dvh-1rem))] max-w-[calc(100vw-1rem)] flex-col overflow-auto',
+        )}
       >
         <DateField
           dates={dates}
@@ -544,7 +547,7 @@ export const DatePickerPanel = ({
           ) : (
             <div
               key={view}
-              className="flex min-h-[304px] flex-col gap-4 p-4"
+              className="flex max-w-full min-h-[304px] flex-col gap-4 p-4"
               style={{ width }}
             >
               {renderView()}
@@ -587,7 +590,13 @@ const PlainRoot: CustomComponents['Root'] = ({
   rootRef,
   className,
   ...props
-}) => <div ref={rootRef} className={twMerge('w-fit', className)} {...props} />
+}) => (
+  <div
+    ref={rootRef}
+    className={twMerge('w-fit max-w-full', className)}
+    {...props}
+  />
+)
 
 /** Minutes and seconds scroll, like the Figma "Choose minutes" frame. */
 const TimeScroller = ({ children }: { children: ReactNode }) => {

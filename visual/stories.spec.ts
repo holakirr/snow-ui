@@ -190,3 +190,94 @@ for (const [title, stories] of storiesByTitle) {
     }
   })
 }
+
+test.describe('Narrow previews', () => {
+  test.use({ viewport: { width: 320, height: 720 } })
+
+  for (const [id, months] of [
+    ['datepicker--open', 1],
+    ['daterangepicker--two-months', 2],
+  ] as const) {
+    test(id, async ({ page }) => {
+      await gotoStory(page, `components-${id}`, 'light')
+      const panel = page.locator('[data-slot="date-picker-panel"]')
+      await expect(panel).toBeInViewport({ ratio: 1 })
+      const grids = panel.getByRole('grid')
+      await expect(grids).toHaveCount(months)
+      for (const grid of await grids.all()) {
+        const last = grid.locator('tbody tr > :nth-child(7) button').first()
+        await last.scrollIntoViewIfNeeded()
+        await expect(last).toBeInViewport({ ratio: 1 })
+      }
+      const next = panel.getByRole('button', { name: /next month/i }).last()
+      await next.scrollIntoViewIfNeeded()
+      await expect(next).toBeInViewport({ ratio: 1 })
+      const month = await grids.first().getAttribute('aria-label')
+      await next.click()
+      await expect(grids.first()).not.toHaveAttribute('aria-label', month ?? '')
+    })
+  }
+
+  for (const [id, trigger, item, key] of [
+    ['default', 'Open', 'Invite users', 'ArrowRight'],
+    ['rtl', 'الحساب', 'دعوة المستخدمين', 'ArrowLeft'],
+  ]) {
+    test(`submenu ${id}`, async ({ page }) => {
+      await gotoStory(page, `components-dropdownmenu--${id}`, 'light')
+      await page
+        .getByRole('button', { name: trigger, exact: true })
+        .press('Enter')
+      await page.getByRole('menuitem', { name: item }).press(key)
+      const submenu = page.getByRole('menu').nth(1)
+      await expect(submenu).toBeInViewport({ ratio: 1 })
+      await page.keyboard.press('Escape')
+      await expect(submenu).toBeHidden()
+    })
+  }
+
+  for (const id of [
+    'combobox--open',
+    'multiselect--open',
+    'input-select--scrollable',
+  ]) {
+    test(id, async ({ page }) => {
+      await gotoStory(page, `components-${id}`, 'light')
+      // Reproduce a full-width field without the Storybook frame gutters.
+      await page.addStyleTag({
+        content: `
+        body.sb-show-main, #storybook-root, [data-story-frame], [data-story-frame] > * {
+          width: 100%; padding: 0; border: 0;
+        }
+      `,
+      })
+      if (id.startsWith('input-select')) {
+        await page.getByRole('combobox').click()
+      }
+      await expect(page.getByRole('listbox')).toBeInViewport({ ratio: 1 })
+    })
+  }
+
+  for (const [kind, label, value] of [
+    ['admin', 'Order status', 'Packing'],
+    ['crm', 'Stage for Forma', 'Won'],
+  ]) {
+    test(`${kind} starter selector`, async ({ page }) => {
+      await page.goto(
+        `/iframe.html?viewMode=docs&id=guides-${kind}-starter--docs`,
+      )
+      const field = page.getByLabel(label)
+      await field.focus()
+      await expect(field).toHaveCSS('outline-offset', '2px')
+      await expect(field).toHaveCSS('appearance', 'none')
+      await field.selectOption(value)
+      await expect(field).toHaveValue(value)
+      expect(
+        await field.evaluate(
+          (e) =>
+            e instanceof HTMLSelectElement &&
+            e.offsetWidth === e.parentElement?.clientWidth,
+        ),
+      ).toBe(true)
+    })
+  }
+})

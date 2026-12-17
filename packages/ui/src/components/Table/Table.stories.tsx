@@ -797,6 +797,7 @@ export const TableA: Story = {
 
     await step('the kit state: two rows selected, "2 Selected"', async () => {
       await expect(dataRows()).toHaveLength(20)
+      await context.canvasElement.ownerDocument.fonts.ready
       for (const row of dataRows()) {
         await expect(row.getBoundingClientRect().height).toBe(40)
       }

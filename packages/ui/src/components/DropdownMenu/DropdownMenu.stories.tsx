@@ -261,12 +261,19 @@ export const RTL: Story = {
         page.getByRole('menuitem', { name: 'البريد الإلكتروني' }),
       ).toHaveFocus(),
     )
-    // The submenu opens on the left of its trigger.
-    await waitFor(() =>
-      expect(submenu.getBoundingClientRect().right).toBeLessThanOrEqual(
-        sub.getBoundingClientRect().left + 1,
-      ),
-    )
+    // Prefer the left in RTL. On a phone Radix can flip the menu
+    // and it may need to overlap the trigger to stay on screen.
+    await waitFor(() => {
+      const rect = submenu.getBoundingClientRect()
+      const left = sub.getBoundingClientRect().left
+      if (left >= rect.width + 8) {
+        expect(rect.right).toBeLessThanOrEqual(left + 1)
+      }
+      expect(rect.left).toBeGreaterThanOrEqual(0)
+      expect(rect.right).toBeLessThanOrEqual(
+        document.documentElement.clientWidth,
+      )
+    })
 
     // Close both menus, so axe checks the page in a stable state.
     const menus = page.getAllByRole('menu')

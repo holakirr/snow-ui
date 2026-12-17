@@ -1,0 +1,36 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks'
+import { CrmStarter } from './CrmStarter'
+import source from './CrmStarter.tsx?raw'
+import css from './CrmStarter.css?raw'
+
+<Meta title="Guides/CRM Starter" />
+
+# Snow UI CRM Starter
+
+Move Forma from New to Won. Open deals drop from $12,000 to $8,800 and won deals rise to $9,200. Search for Nina to see just her deal. Totals follow the search. Reset demo or reload to restore all six fictional deals.
+
+<div className="sb-unstyled"><CrmStarter /></div>
+
+Use the free board under MIT. For linked contacts, companies and deal details, [explore the Pro CRM](https://pro.snow-ui.holakirr.com/react/crm). Both examples use sample data.
+
+## Install in a React 19 project
+
+Initialize shadcn in a TypeScript project, then run:
+
+```sh
+npx shadcn@latest add https://snow-ui.holakirr.com/crm-starter.json
+```
+
+```tsx
+import '@holakirr/snow-ui/index.css'
+import { CrmStarter } from '@/components/snow-crm/CrmStarter'
+
+export default function App() {
+  return <CrmStarter />
+}
+```
+
+## Editable source (MIT)
+
+<Source code={source} language="tsx" />
+<Source code={css} language="css" />

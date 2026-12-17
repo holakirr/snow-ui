@@ -12,26 +12,45 @@ const image = '/admin-starter.png'
 const source =
   'https://github.com/holakirr/snow-ui/blob/main/docs/AdminStarter.tsx'
 const pro = 'https://pro.snow-ui.holakirr.com/react'
-const action = (label: string) =>
+const action = (label: string, href = demo) =>
   renderToStaticMarkup(
     createElement(
       Button,
       { asChild: true, variant: 'filled', size: 'lg', label },
-      createElement('a', { className: 'primary', href: demo }),
+      createElement('a', { className: 'primary', href }),
     ),
   )
 copyFileSync(
   new URL('../packages/ui/dist/index.css', import.meta.url),
   new URL('snow-ui.css', output),
 )
+const crm = '/react-crm-dashboard/'
+const crmDemo = '/?path=/docs/guides-crm-starter--docs'
 const pages = [
+  {
+    path: crm,
+    title: 'Free React CRM dashboard with a Kanban board',
+    description:
+      'Move six sample deals through three sales stages, search by company or contact and see how the totals change. Install the editable React 19 and TypeScript board under MIT.',
+    content: `
+ <div class="actions">${action('Try the CRM board', crmDemo)}<a href="${pro}/crm">Explore Pro CRM →</a></div>
+ <a href="${crmDemo}"><img src="/crm-starter.png" alt="Six deals grouped by New, Proposal and Won, with totals by stage"></a>
+ <h2>Which deals are still open?</h2>
+ <p>Move Forma from New to Won. The open pipeline drops from $12,000 to $8,800. Search for Nina and the board shows just her $3,200 deal. Clear the search to see the rest of the team’s deals.</p>
+ <h2>Install with shadcn</h2>
+ <p>In a React 19 TypeScript project with shadcn initialized, run:</p>
+ <pre><code>npx shadcn@latest add ${site}/crm-starter.json</code></pre>
+ <p>Import @holakirr/snow-ui/index.css once and render CrmStarter from your snow-crm component directory. The board keeps changes in memory. Connect your API to save edits across visits.</p>
+ <p>Need order management instead? <a href="${starter}">Try the store dashboard</a>.</p>`,
+  },
+
   {
     path: starter,
     title: 'Free React admin dashboard template',
     description:
       'Try a store dashboard with weekly revenue, searchable orders and dark mode. Install the editable React 19 component and CSS for free under MIT.',
     content: `
-      <div class="actions">${action('Try the dashboard')}<a href="${install}">Install with shadcn →</a></div>
+      <div class="actions">${action('Try the dashboard')}<a href="${install}">Install with shadcn →</a><a href="${crm}">CRM Starter</a></div>
       <a href="${demo}"><img width="1000" height="932" src="${image}" alt="Open the interactive demo of the Atelier dashboard with a weekly chart and seven orders"></a>
       <h2>Find the order for a canvas tote</h2>
       <p>In the <a href="${demo}">live demo</a>, select <strong>Packing</strong> and search for <strong>1084</strong>. The table shows one order and a $56 subtotal. Revenue stays at $765 because the chart covers the whole week. Switch to Orders to focus on the packing queue.</p>
@@ -70,6 +89,10 @@ copyFileSync(
   new URL('../docs/admin-starter.png', import.meta.url),
   new URL(image.slice(1), output),
 )
+copyFileSync(
+  new URL('../docs/crm-starter.png', import.meta.url),
+  new URL('crm-starter.png', output),
+)
 for (const { path, title, description, content } of pages) {
   const folder = new URL(path.slice(1), output)
   mkdirSync(folder, { recursive: true })
@@ -86,7 +109,7 @@ for (const { path, title, description, content } of pages) {
 <meta property="og:description" content="${description}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${site}${path}">
-<meta property="og:image" content="${site}${image}">
+<meta property="og:image" content="${site}${path === crm ? '/crm-starter.png' : image}">
 <link rel="stylesheet" href="/snow-ui.css">
 <style>
 body{margin:auto;max-width:980px;padding:24px clamp(16px,5vw,64px) 72px;font:18px/1.6 var(--font-sans);color:var(--color-black);background:var(--color-background-1);overflow-wrap:anywhere}
@@ -103,7 +126,7 @@ img{box-sizing:border-box;width:100%;height:auto;border-radius:18px;border:1px s
 pre{background:var(--color-background-2);color:var(--color-black);border-radius:14px;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere}
 strong{font-weight:600}code{font-size:.88em}
 </style></head>
-<body><nav><a href="/">✳ Snow UI</a><a href="${source}">Source on GitHub ↗</a></nav>
+<body><nav><a href="/">✳ Snow UI</a><a href="${path === crm ? source.replace('AdminStarter', 'CrmStarter') : source}">Source on GitHub ↗</a></nav>
 <main><h1>${title}</h1><p>${description}</p>${content}</main></body></html>`,
   )
 }

@@ -5,23 +5,28 @@ const read = (path: string) => readFileSync(new URL(path, root), 'utf8')
 const output = new URL('storybook-static/', root)
 mkdirSync(output, { recursive: true })
 const license = read('LICENSE')
-const files = ['tsx', 'css'].map((ext) => {
-  const path = `AdminStarter.${ext}`
-  return {
-    path,
-    type: 'registry:file',
-    target: `@components/snow-admin/${path}`,
-    content: `/*\n${license}\n*/\n${read(`docs/${path}`)}`,
-  }
-})
-writeFileSync(
-  new URL('admin-starter.json', output),
-  JSON.stringify({
-    $schema: 'https://ui.shadcn.com/schema/registry-item.json',
-    name: 'admin-starter',
-    type: 'registry:block',
-    title: 'Snow UI Admin Starter',
-    dependencies: ['@holakirr/snow-ui@^5.3.8'],
-    files,
-  }),
-)
+for (const [slug, component, title] of [
+  ['admin', 'AdminStarter', 'Admin'],
+  ['crm', 'CrmStarter', 'CRM'],
+] as const) {
+  const files = ['tsx', 'css'].map((ext) => {
+    const path = `${component}.${ext}`
+    return {
+      path,
+      type: 'registry:file',
+      target: `@components/snow-${slug}/${path}`,
+      content: `/*\n${license}\n*/\n${read(`docs/${path}`)}`,
+    }
+  })
+  writeFileSync(
+    new URL(`${slug}-starter.json`, output),
+    JSON.stringify({
+      $schema: 'https://ui.shadcn.com/schema/registry-item.json',
+      name: `${slug}-starter`,
+      type: 'registry:block',
+      title: `Snow UI ${title} Starter`,
+      dependencies: ['@holakirr/snow-ui@^5.3.8'],
+      files,
+    }),
+  )
+}

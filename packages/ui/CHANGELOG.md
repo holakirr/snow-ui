@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.3.15
+
+### Patch Changes
+
+- [#337](https://github.com/holakirr/snow-ui/pull/337) [`fd182e0`](https://github.com/holakirr/snow-ui/commit/fd182e02f470d9337ed911b97f3d31aad02c95ce) Thanks [@holakirr](https://github.com/holakirr)! - Keep calendars, select lists and nested menus within narrow screens. Wrap breadcrumbs and align the native selectors in both starters.
+
 ## 5.3.14
 
 ### Patch Changes

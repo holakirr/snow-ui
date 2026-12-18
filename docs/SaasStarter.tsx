@@ -22,7 +22,11 @@ export function SaasStarter() {
   const rate = annual ? 8 : 10
   const total = seats * rate * (annual ? 12 : 1)
   return (
-    <div data-theme={dark ? 'dark' : 'light'} className="snow-saas">
+    <section
+      aria-label="Workspace demo"
+      data-theme={dark ? 'dark' : 'light'}
+      className="snow-saas"
+    >
       <header>
         <div>
           <small>Workspace settings</small>
@@ -142,6 +146,6 @@ export function SaasStarter() {
           Reset demo
         </Button>
       </footer>
-    </div>
+    </section>
   )
 }

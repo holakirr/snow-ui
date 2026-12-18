@@ -1,0 +1,122 @@
+.snow-saas {
+  container-type: inline-size;
+  color-scheme: light;
+  color: var(--color-black);
+  background: var(--color-background-1);
+  padding: clamp(12px, 3vw, 28px);
+  border: 1px solid var(--color-black-10);
+  border-radius: 20px;
+  font:
+    14px / 1.5 var(--font-sans),
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.snow-saas[data-theme="dark"] {
+  color-scheme: dark;
+}
+.snow-saas :is(header, footer, li, .ss-period) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.snow-saas :is(h2, h3, p, ul) {
+  margin: 0;
+  padding: 0;
+}
+.snow-saas h2 {
+  font-size: 24px;
+}
+.snow-saas h3 {
+  font-size: 16px;
+}
+.snow-saas small {
+  font-size: 13px;
+}
+.snow-saas .ss-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(290px, 1fr);
+  gap: 20px;
+  margin-block: 24px;
+  align-items: start;
+}
+.snow-saas :is(.ss-team, .ss-bill, label) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+.snow-saas label {
+  gap: 6px;
+}
+.snow-saas .ss-grid > * {
+  min-width: 0;
+}
+.snow-saas li {
+  padding: 10px 0;
+  min-height: 36px;
+  border-top: 1px solid var(--color-black-10);
+}
+.snow-saas select {
+  font: inherit;
+  color: inherit;
+  background: var(--color-background-1);
+  border: 1px solid var(--color-black-10);
+  border-radius: 8px;
+  padding: 6px 12px;
+  width: 108px;
+}
+.snow-saas :focus-visible {
+  outline: 2px solid #467ee9;
+  outline-offset: 2px;
+}
+.snow-saas .ss-period {
+  justify-content: start;
+}
+.snow-saas b {
+  font-size: 36px;
+  letter-spacing: -0.04em;
+}
+.snow-saas [role="status"] {
+  background: var(--color-background-2);
+  border-radius: 16px;
+  padding: 16px;
+}
+@container (max-width: 640px) {
+  .snow-saas .ss-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.snow-saas button {
+  min-height: 36px;
+  transition: none;
+}
+.snow-saas button:focus-visible {
+  outline: 2px solid #467ee9;
+  outline-offset: 3px;
+}
+.snow-saas button:where(:hover):not(:disabled) {
+  text-decoration: underline;
+}
+.snow-saas
+  :where(header:first-child, footer, .ss-period)
+  button:not([aria-pressed="true"]) {
+  color: #191919;
+  background: #eee;
+}
+.snow-saas .ss-period button[aria-pressed="true"] {
+  color: white;
+  background: #171717;
+  font-weight: 600;
+}
+.snow-saas[data-theme="dark"]
+  :where(header:first-child, footer, .ss-period)
+  button:not([aria-pressed="true"]) {
+  color: white;
+  background: #505050;
+}
+.snow-saas[data-theme="dark"] .ss-period button[aria-pressed="true"] {
+  color: #111;
+  background: white;
+}

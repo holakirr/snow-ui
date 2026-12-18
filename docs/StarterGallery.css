@@ -1,0 +1,68 @@
+.snow-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.snow-gallery section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid #80808050;
+  border-radius: 18px;
+  padding: 12px;
+}
+.snow-gallery a {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 10px;
+  display: block;
+}
+.snow-gallery a:hover,
+.snow-gallery a:focus-visible {
+  text-decoration: underline;
+}
+.snow-gallery a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.snow-gallery img {
+  width: 100%;
+  aspect-ratio: 1.55;
+  display: block;
+  object-fit: contain;
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: 10px;
+  background: #e6f1fd;
+}
+.snow-gallery section:nth-child(2) img {
+  background: #e8e8fd;
+}
+.snow-gallery section:nth-child(3) img {
+  background: #f8edda;
+}
+.snow-gallery .sg-demo {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.snow-gallery .sg-demo > span {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 4px 0;
+}
+.snow-gallery p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 6px 4px 18px;
+}
+.snow-gallery .sg-pro {
+  margin-top: auto;
+  border-top: 1px solid #80808050;
+  padding: 12px 4px 4px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  border-radius: 0;
+}

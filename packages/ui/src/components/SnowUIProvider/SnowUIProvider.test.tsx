@@ -1,4 +1,4 @@
-import { useDirection } from '@radix-ui/react-direction'
+import { DirectionProvider, useDirection } from '@radix-ui/react-direction'
 import { act, render, screen, within } from '@testing-library/react'
 import { ru } from 'date-fns/locale'
 import { ru as dayPickerRu } from 'react-day-picker/locale'
@@ -508,6 +508,20 @@ describe('SnowUIProvider', () => {
       </>,
     )
     expect(screen.getByRole('dialog')).not.toHaveAttribute('dir')
+  })
+
+  it('resolves the end edge with an external Radix direction provider', () => {
+    render(
+      <DirectionProvider dir="rtl">
+        <Sheet open>
+          <SheetContent side="end" aria-describedby={undefined}>
+            <SheetTitle>End</SheetTitle>
+          </SheetContent>
+        </Sheet>
+      </DirectionProvider>,
+    )
+    expect(screen.getByRole('dialog')).toHaveAttribute('data-side', 'left')
+    expect(screen.getByRole('dialog')).toHaveClass('left-0')
   })
 
   it('resolves Sheet and Sidebar start / end sides by direction', () => {

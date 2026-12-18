@@ -8,6 +8,7 @@ const license = read('LICENSE')
 for (const [slug, component, title] of [
   ['admin', 'AdminStarter', 'Admin'],
   ['crm', 'CrmStarter', 'CRM'],
+  ['saas', 'SaasStarter', 'SaaS'],
 ] as const) {
   const files = ['tsx', 'css'].map((ext) => {
     const path = `${component}.${ext}`

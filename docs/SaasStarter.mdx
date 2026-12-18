@@ -1,0 +1,34 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks'
+import { SaasStarter } from './SaasStarter'
+import source from './SaasStarter.tsx?raw'
+import css from './SaasStarter.css?raw'
+
+<Meta title="Guides/SaaS Starter" />
+
+# Snow UI SaaS Starter
+
+Change Mika from Editor to Viewer. The monthly estimate drops from $20 to $10. Switch to Annual to see $96 for one paid seat. Add a sample editor to double it. The prices and people are fictional. All changes stay in this component until reset or reload.
+
+<div className="sb-unstyled"><SaasStarter /></div>
+
+## Install in a React 19 project
+
+Initialize shadcn in a TypeScript project. After publishing the registry item, install it with:
+
+```sh
+npx shadcn@latest add https://snow-ui.holakirr.com/saas-starter.json
+```
+
+```tsx
+import '@holakirr/snow-ui/index.css'
+import { SaasStarter } from '@/components/snow-saas/SaasStarter'
+
+export default function App() {
+  return <SaasStarter />
+}
+```
+
+## Source (MIT)
+
+<Source code={source} language="tsx" />
+<Source code={css} language="css" />

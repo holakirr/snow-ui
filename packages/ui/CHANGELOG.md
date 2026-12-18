@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.3.17
+
+### Patch Changes
+
+- [#342](https://github.com/holakirr/snow-ui/pull/342) [`23599d3`](https://github.com/holakirr/snow-ui/commit/23599d3eabf43c400acdb799b1565c6946adce5d) Thanks [@holakirr](https://github.com/holakirr)! - Link the SaaS Starter demo to Pro settings and distinguish Admin, CRM and SaaS links in the Starter guides and gallery.
+
 ## 5.3.16
 
 ### Patch Changes

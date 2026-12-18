@@ -48,7 +48,7 @@ export function StarterGallery() {
           <a
             className="sg-pro"
             target="_top"
-            href={`https://pro.snow-ui.holakirr.com/react/${item.path}`}
+            href={`https://pro.snow-ui.holakirr.com/react/${item.path}#starter-${item.slug}`}
           >
             Pro · {item.pro} ↗
           </a>

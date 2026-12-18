@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.3.16
+
+### Patch Changes
+
+- [#339](https://github.com/holakirr/snow-ui/pull/339) [`f599133`](https://github.com/holakirr/snow-ui/commit/f599133822bee885f19ebb815a8b455114a287ba) Thanks [@holakirr](https://github.com/holakirr)! - Refresh Radix UI primitives and React Hook Form resolvers.
+
+  If your app supplies its own Radix DirectionProvider, align @radix-ui/react-direction with Snow UI at 1.2.2 and deduplicate it. With two copies, components such as Sheet cannot read the external RTL context. Apps using SnowUIProvider need no changes.
+
 ## 5.3.15
 
 ### Patch Changes

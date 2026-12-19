@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.3.18
+
+### Patch Changes
+
+- [#344](https://github.com/holakirr/snow-ui/pull/344) [`f61fde1`](https://github.com/holakirr/snow-ui/commit/f61fde197d4e83cebc939d70adf88abfee5da946) Thanks [@holakirr](https://github.com/holakirr)! - Count visible Starter guide openings in the hosted documentation. Installed examples remain unchanged.
+
 ## 5.3.17
 
 ### Patch Changes

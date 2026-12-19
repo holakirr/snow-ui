@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.3.19
+
+### Patch Changes
+
+- [#346](https://github.com/holakirr/snow-ui/pull/346) [`0c0a57a`](https://github.com/holakirr/snow-ui/commit/0c0a57a4820df381cce63776328a83f2529d8237) Thanks [@holakirr](https://github.com/holakirr)! - Link the free React dashboard builder from the package README and Starter guides.
+
 ## 5.3.18
 
 ### Patch Changes

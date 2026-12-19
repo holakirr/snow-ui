@@ -4,6 +4,10 @@
 
 Monorepo for the React implementation of the [SnowUI design kit](https://snowui.byewind.com) by [ByeWind](https://byewind.com/), implemented and improved by [holakirr](https://github.com/holakirr).
 
+## Free React dashboard builder
+
+[Build a dashboard in your browser](https://pro.snow-ui.holakirr.com/builder). Arrange the chart, metrics and table, then download `Dashboard.tsx` with your layout and sample data. [Open a chart-first example](https://pro.snow-ui.holakirr.com/builder#panel=1.side.outline.area.orders.1.0.chart.metrics.table).
+
 ## Snow UI CRM Starter
 
 [Try the free React CRM board](https://snow-ui.holakirr.com/react-crm-dashboard/). Search contacts, move deals between stages and track open and won totals.

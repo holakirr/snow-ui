@@ -15,7 +15,7 @@
     "@holakirr/snow-ui": "workspace:*",
     "@holakirr/snow-ui-charts": "workspace:*",
     "@holakirr/snow-ui-icons": "workspace:*",
-    "@hookform/resolvers": "^7.0.13",
+    "@hookform/resolvers": "^7.0.15",
     "@phosphor-icons/react": "^2.1.10",
     "next": "16.5.1",
     "react": "^19.3.1",

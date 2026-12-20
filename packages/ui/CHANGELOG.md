@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.3.20
+
+### Patch Changes
+
+- [#355](https://github.com/holakirr/snow-ui/pull/355) [`f551be4`](https://github.com/holakirr/snow-ui/commit/f551be4bd98b34d81b3478d34e9b18e914ebcd41) Thanks [@holakirr](https://github.com/holakirr)! - Link the free Pro sampler from the README and show related dashboards before the interactive Starter demos.
+
 ## 5.3.19
 
 ### Patch Changes

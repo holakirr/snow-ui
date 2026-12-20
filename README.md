@@ -4,6 +4,10 @@
 
 Monorepo for the React implementation of the [SnowUI design kit](https://snowui.byewind.com) by [ByeWind](https://byewind.com/), implemented and improved by [holakirr](https://github.com/holakirr).
 
+## Coding assistants
+
+[Set up Snow UI in Codex, Claude Code or Cursor](docs/ai-assistants.md) · [Component index for agents](https://snow-ui.holakirr.com/llms.txt) · [Free Next.js Starter](https://github.com/holakirr/snow-ui-dashboard-starter)
+
 ## Free React dashboard builder
 
 [Build a dashboard in your browser](https://pro.snow-ui.holakirr.com/builder). Arrange the chart, metrics and table, then download `Dashboard.tsx` with your layout and sample data. [Open a chart-first example](https://pro.snow-ui.holakirr.com/builder#panel=1.side.outline.area.orders.1.0.chart.metrics.table).

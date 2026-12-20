@@ -14,7 +14,7 @@ import {
   TableHeader,
   TableRow,
 } from '@holakirr/snow-ui'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@holakirr/snow-ui/index.css'
 import './styles.css'
@@ -98,10 +98,15 @@ function App() {
       tell('Сохранение в этом браузере отключено')
     }
   }, [sent, dark])
+  const search = useRef<HTMLInputElement>(null)
+  const term = q
+    .trim()
+    .replace(/^№\s*(?=\d)/, '')
+    .toLowerCase()
   const rows = orders.filter(
     (o) =>
       (filter === 'all' || sent.includes(o.id) === (filter === 'sent')) &&
-      (o.id + ' ' + o.item).toLowerCase().includes(q.trim().toLowerCase()),
+      (o.id + ' ' + o.item).toLowerCase().includes(term),
   )
   const clear = () => {
     query('')
@@ -179,6 +184,7 @@ function App() {
         <div className="tools">
           <h2>Заказы</h2>
           <Input
+            ref={search}
             className="search"
             type="search"
             placeholder="Номер или товар"
@@ -250,6 +256,7 @@ function App() {
                       }
                       variant={done ? 'borderless' : 'filled'}
                       onClick={() => {
+                        if (filter !== 'all') search.current?.focus()
                         save({
                           sent: done
                             ? sent.filter((id) => id !== o.id)
@@ -274,7 +281,14 @@ function App() {
         {!rows.length && (
           <div className="empty">
             По этим условиям заказов нет.{' '}
-            <Button onClick={clear}>Очистить фильтры</Button>
+            <Button
+              onClick={() => {
+                clear()
+                search.current?.focus()
+              }}
+            >
+              Очистить фильтры
+            </Button>
           </div>
         )}
       </section>

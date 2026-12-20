@@ -1,0 +1,4 @@
+interface:
+  display_name: "Snow UI"
+  short_description: "Build React dashboards with Snow UI components"
+  default_prompt: "Use $snow-ui to build a responsive dashboard with sample orders and an accessible status filter."

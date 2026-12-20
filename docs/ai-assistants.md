@@ -16,13 +16,13 @@ For manual setup, copy the [snow-ui folder](../skills/snow-ui) into `.agents/ski
 
 ## Choose the starting point
 
-| What you need | Start here | Check the result |
-| --- | --- | --- |
-| A React dashboard builder with source code | [Choose a preset](https://pro.snow-ui.holakirr.com/builder), then download Dashboard.tsx for an existing app or the Vite ZIP for a new one. | Run npm install and npm run build in the extracted ZIP. |
-| A free Next.js admin dashboard | [Clone the App Router starter](https://pro.snow-ui.holakirr.com/react/next-dashboard) and run npm ci followed by npm run dev. | Open /, /crm and /team locally. |
+| What you need                               | Start here                                                                                                                                                           | Check the result                                                                        |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| A React dashboard builder with source code  | [Choose a preset](https://pro.snow-ui.holakirr.com/builder), then download Dashboard.tsx for an existing app or the Vite ZIP for a new one.                          | Run npm install and npm run build in the extracted ZIP.                                 |
+| A free Next.js admin dashboard              | [Clone the App Router starter](https://pro.snow-ui.holakirr.com/react/next-dashboard) and run npm ci followed by npm run dev.                                        | Open /, /crm and /team locally.                                                         |
 | A React dashboard generator for weekly data | In the [chart examples](https://pro.snow-ui.holakirr.com/react/dashboard-charts), choose Edit line in the builder. Apply `[10,20,30,40,50,60,70]` under Custom data. | Enable metrics. The weekly total should be $280. Shared links preserve the layout only. |
-| An admin screen for a shadcn project | Follow the [shadcn dashboard installation guide](https://snow-ui.holakirr.com/shadcn-admin-template/) to add the two editable files. | Confirm that filtering changes the subtotal while the revenue card stays at $765. |
-| A React CRM template with a Kanban board | Follow the [CRM Starter guide](https://snow-ui.holakirr.com/react-crm-dashboard/) and open the sample pipeline. | Move Forma to Won. The column should contain three deals worth $9,200. |
+| An admin screen for a shadcn project        | Follow the [shadcn dashboard installation guide](https://snow-ui.holakirr.com/shadcn-admin-template/) to add the two editable files.                                 | Confirm that filtering changes the subtotal while the revenue card stays at $765.       |
+| A React CRM template with a Kanban board    | Follow the [CRM Starter guide](https://snow-ui.holakirr.com/react-crm-dashboard/) and open the sample pipeline.                                                      | Move Forma to Won. The column should contain three deals worth $9,200.                  |
 
 ## Try a prompt
 

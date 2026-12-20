@@ -10,6 +10,8 @@ Try [Forma, a workshop order dashboard](https://demo.snow-ui.holakirr.com/forma/
 
 [Set up Snow UI in Codex, Claude Code or Cursor](docs/ai-assistants.md) · [Component index for agents](https://snow-ui.holakirr.com/llms.txt) · [Free Next.js Starter](https://github.com/holakirr/snow-ui-dashboard-starter)
 
+[Try three Snow UI Pro blocks](https://github.com/holakirr/snow-ui-pro-sampler) for free in your own app. Move a deal between stages, display an order total or flag a usage limit. The [sampler licence](https://github.com/holakirr/snow-ui-pro-sampler/blob/main/LICENSE) allows commercial end products, including client work.
+
 ## Free React dashboard builder
 
 [Build a dashboard in your browser](https://pro.snow-ui.holakirr.com/builder). Arrange the chart, metrics and table, then download `Dashboard.tsx` with your layout and sample data. [Open a chart-first example](https://pro.snow-ui.holakirr.com/builder#panel=1.side.outline.area.orders.1.0.chart.metrics.table).

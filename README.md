@@ -4,6 +4,8 @@
 
 Monorepo for the React implementation of the [SnowUI design kit](https://snowui.byewind.com) by [ByeWind](https://byewind.com/), implemented and improved by [holakirr](https://github.com/holakirr).
 
+Try [Forma, a workshop order dashboard](https://demo.snow-ui.holakirr.com/forma/index.html) built with the Snow UI skill · [Source and prompt](examples/forma)
+
 ## Coding assistants
 
 [Set up Snow UI in Codex, Claude Code or Cursor](docs/ai-assistants.md) · [Component index for agents](https://snow-ui.holakirr.com/llms.txt) · [Free Next.js Starter](https://github.com/holakirr/snow-ui-dashboard-starter)

@@ -38,3 +38,4 @@ storybook-static
 
 # Claude Code agent worktrees
 .claude/worktrees/
+/apps/demo/public/forma/

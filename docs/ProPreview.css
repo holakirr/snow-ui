@@ -1,0 +1,36 @@
+.snow-pro-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  margin-block: 20px;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.5;
+}
+.snow-pro-preview img {
+  width: 100%;
+  border-radius: 10px;
+}
+.snow-pro-preview span {
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+}
+.snow-pro-preview strong {
+  font-size: 18px;
+}
+.snow-pro-preview u {
+  text-underline-offset: 4px;
+}
+.snow-pro-preview:hover {
+  border-color: currentColor;
+}
+.snow-pro-preview:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

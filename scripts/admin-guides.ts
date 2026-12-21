@@ -26,7 +26,34 @@ copyFileSync(
 )
 const crm = '/react-crm-dashboard/'
 const crmDemo = '/?path=/docs/guides-crm-starter--docs'
+const sampler = '/react-pro-sampler/'
+const samplerRepo = 'https://github.com/holakirr/snow-ui-pro-sampler'
+copyFileSync(
+  new URL('../docs/pro-sampler.png', import.meta.url),
+  new URL('pro-sampler.png', output),
+)
 const pages = [
+  {
+    path: sampler,
+    title: 'Three free React components for CRM, orders and SaaS',
+    description:
+      'Run Snow UI Pro Sampler locally with React 19, TypeScript and Tailwind CSS 4. Try a deal pipeline, an order summary and a team usage meter without an API key.',
+    content: `
+ <div class="actions">${action('Download Sampler ZIP', `${samplerRepo}/archive/refs/heads/main.zip`)}<a href="${samplerRepo}">Read the setup guide ↗</a></div>
+ <img src="/pro-sampler.png" alt="Studio West deal worth $1,800, a $54 order and a team using eight of ten seats">
+ <h2>Try three edge cases</h2>
+ <p><strong>StagePath.</strong> Move the $1,800 deal to Won, then return it to Proposal. The parent component controls the current stage.</p>
+ <p><strong>OrderSummary.</strong> The $56 subtotal drops to $50 after a discount. Shipping brings it to $54. Pass amounts in cents and supply the final total yourself.</p>
+ <p><strong>UsageMeters.</strong> Click Add seat three times. The bar stops at 100% while the label shows 11 of 10 and a warning appears.</p>
+ <h2>Run the demo</h2>
+ <p>Unzip the project, open its directory with Node.js 24 installed and run:</p>
+ <pre><code>npm ci
+npm run dev</code></pre>
+ <p>Open the local address printed by Vite. Reload to reset the demo.</p>
+ <p>You can use the blocks in commercial end products, including client work. Keep the <a href="${samplerRepo}/blob/main/LICENSE">licence notice</a> with the source. Standalone redistribution is prohibited.</p>
+ <h2>Build the rest of the screen</h2>
+ <p>Try the free <a href="${crm}">CRM board</a> or <a href="${starter}">orders dashboard</a>. For full paid templates, <a href="https://pro.snow-ui.holakirr.com/#via-sampler">explore Snow UI Pro →</a></p>`,
+  },
   {
     path: crm,
     title: 'Free React CRM dashboard with a Kanban board',
@@ -109,7 +136,7 @@ for (const { path, title, description, content } of pages) {
 <meta property="og:description" content="${description}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${site}${path}">
-<meta property="og:image" content="${site}${path === crm ? '/crm-starter.png' : image}">
+<meta property="og:image" content="${site}${path === sampler ? '/pro-sampler.png' : path === crm ? '/crm-starter.png' : image}">
 <link rel="stylesheet" href="/snow-ui.css">
 <style>
 body{margin:auto;max-width:980px;padding:24px clamp(16px,5vw,64px) 72px;font:18px/1.6 var(--font-sans);color:var(--color-black);background:var(--color-background-1);overflow-wrap:anywhere}
@@ -126,8 +153,8 @@ img{box-sizing:border-box;width:100%;height:auto;border-radius:18px;border:1px s
 pre{background:var(--color-background-2);color:var(--color-black);border-radius:14px;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere}
 strong{font-weight:600}code{font-size:.88em}
 </style></head>
-<body><nav><a href="/">✳ Snow UI</a><a href="${path === crm ? source.replace('AdminStarter', 'CrmStarter') : source}">Source on GitHub ↗</a></nav>
-<main><h1>${title}</h1><p>${description}</p>${content}</main></body></html>`,
+<body><nav><a href="/">✳ Snow UI</a><a href="${path === sampler ? samplerRepo : path === crm ? source.replace('AdminStarter', 'CrmStarter') : source}">Source on GitHub ↗</a></nav>
+<main><h1>${title}</h1><p>${description}</p>${content}${path === sampler ? '' : `<p><a href="${sampler}">Try three free React blocks from Snow UI Pro Sampler →</a></p>`}</main></body></html>`,
   )
 }
 

@@ -723,9 +723,11 @@ jobs:
   # Diagnostic only: compare two engines against the exact same build artifact.
   # This branch is not a merge gate; the ordinary checks above remain intact.
   color-probe:
-    needs: build
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
     strategy:
       fail-fast: false
       matrix:
@@ -748,6 +750,8 @@ jobs:
         with:
           name: storybook-static
           path: storybook-static
+          run-id: 50767179017
+          github-token: ${{ github.token }}
       - name: Install isolated diagnostic browser client
         env:
           PROBE_VERSION: ${{ matrix.version }}
@@ -762,6 +766,10 @@ jobs:
           node visual/serve.mjs storybook-static 6007 &
           color_probe_server=$!
           trap 'kill "$color_probe_server" 2>/dev/null || true' EXIT
+          for attempt in $(seq 20); do
+            curl -fsS http://127.0.0.1:6007/index.json > /dev/null && break
+            sleep 1
+          done
           export COLOR_PROBE_RUNTIME="$RUNNER_TEMP/color-probe"
           node scripts/diagnostics/probe-alert-colors.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

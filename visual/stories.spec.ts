@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { expect, type Page, test } from '@playwright/test'
+import { composite, parseColor } from '../packages/ui/src/test/contrast'
 
 // One screenshot test per story and theme, generated from the built
 // Storybook's index (storybook-static/index.json). Opt a story (or a whole
@@ -177,6 +178,30 @@ async function gotoStory(page: Page, id: string, theme: Theme) {
     }
   })
 
+  if (id === 'components-alert--default' && renderedTheme === 'light') {
+    // The Figma Blue token changed to #33d1ff in #253. Its old reference
+    // retained #7dbbff, but the per-pixel tolerance hid that color drift.
+    // Guard the intended colors independently of screenshot similarity.
+    const colors = await page
+      .locator('[data-status="info"]')
+      .evaluate((alert) => {
+        const style = getComputedStyle(alert)
+        const icon = alert.querySelector('[data-status-icon="info"]')
+        if (!icon) throw new Error('Missing info icon')
+        return {
+          token: style.getPropertyValue('--color-blue'),
+          fill: style.backgroundColor,
+          icon: getComputedStyle(icon).color,
+        }
+      })
+    expect(parseColor(colors.token)).toEqual({ r: 51, g: 209, b: 255, a: 1 })
+    expect(parseColor(colors.fill).a).toBeCloseTo(0.16, 5)
+    const rgb = ({ r, g, b }: { r: number; g: number; b: number }) =>
+      [r, g, b].map(Math.round)
+    expect(rgb(composite('#fff', colors.fill))).toEqual([222, 248, 255])
+    expect(rgb(parseColor(colors.icon))).toEqual([31, 125, 153])
+    expect(parseColor(colors.icon).a).toBe(1)
+  }
   expect(errors, `${id}: browser and play errors`).toEqual([])
   return renderedTheme
 }

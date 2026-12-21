@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.3.22
+
+### Patch Changes
+
+- [#364](https://github.com/holakirr/snow-ui/pull/364) [`6180805`](https://github.com/holakirr/snow-ui/commit/6180805985ebd547e2cb330f7502a055cd438c29) Thanks [@holakirr](https://github.com/holakirr)! - Preview the related Pro screens below each Starter demo and add a setup guide for the free React sampler.
+
 ## 5.3.21
 
 ### Patch Changes

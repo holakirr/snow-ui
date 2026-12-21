@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.3.21
+
+### Patch Changes
+
+- [#357](https://github.com/holakirr/snow-ui/pull/357) [`97c52b8`](https://github.com/holakirr/snow-ui/commit/97c52b80bb9d4d8bf3820bdae33e1558e1af45c4) Thanks [@holakirr](https://github.com/holakirr)! - Update compatible runtime dependencies and package build tooling while preserving the supported docgen pipeline and chart size budgets.
+- Updated dependencies [[`97c52b8`](https://github.com/holakirr/snow-ui/commit/97c52b80bb9d4d8bf3820bdae33e1558e1af45c4)]:
+  - @holakirr/snow-ui-icons@2.2.6
+
 ## 5.3.20
 
 ### Patch Changes

@@ -178,7 +178,14 @@ async function gotoStory(page: Page, id: string, theme: Theme) {
     }
   })
 
-  if (id === 'components-alert--default' && renderedTheme === 'light') {
+  if (
+    [
+      'components-alert--default',
+      'components-alert--as-child',
+      'components-alert--statuses',
+      'components-alert--statuses-dark',
+    ].includes(id)
+  ) {
     // The Figma Blue token changed to #33d1ff in #253. Its old reference
     // retained #7dbbff, but the per-pixel tolerance hid that color drift.
     // Guard the intended colors independently of screenshot similarity.
@@ -198,8 +205,12 @@ async function gotoStory(page: Page, id: string, theme: Theme) {
     expect(parseColor(colors.fill).a).toBeCloseTo(0.16, 5)
     const rgb = ({ r, g, b }: { r: number; g: number; b: number }) =>
       [r, g, b].map(Math.round)
-    expect(rgb(composite('#fff', colors.fill))).toEqual([222, 248, 255])
-    expect(rgb(parseColor(colors.icon))).toEqual([31, 125, 153])
+    expect(
+      rgb(composite(renderedTheme === 'light' ? '#fff' : '#333', colors.fill)),
+    ).toEqual(renderedTheme === 'light' ? [222, 248, 255] : [51, 76, 84])
+    expect(rgb(parseColor(colors.icon))).toEqual(
+      renderedTheme === 'light' ? [31, 125, 153] : [133, 227, 255],
+    )
     expect(parseColor(colors.icon).a).toBe(1)
   }
   expect(errors, `${id}: browser and play errors`).toEqual([])

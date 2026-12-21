@@ -75,6 +75,12 @@ export const hoverChartAt = async (
     // Pie sectors listen on the mark; axis tooltips listen on the wrapper.
     ;(target as Element).dispatchEvent(new MouseEvent('mouseover', init))
     ;(target as Element).dispatchEvent(new MouseEvent('mousemove', init))
+  }, DRAWN)
+  // Recharts throttles mousemove through requestAnimationFrame. Retrying
+  // events while checking visibility can accept the previous move's tooltip
+  // and leave a new move queued after endInteraction has hidden it.
+  await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
+  await waitFor(() => {
     const tooltip = canvasElement.querySelector('.recharts-tooltip-wrapper')
     expect(tooltip).not.toBeNull()
     expect(getComputedStyle(tooltip as Element).visibility).toBe('visible')

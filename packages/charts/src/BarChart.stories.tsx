@@ -213,19 +213,19 @@ export const HorizontalRTL: Story = {
   ...Horizontal,
   globals: { dir: 'rtl' },
   play: async ({ canvasElement }) => {
-    const bars = await waitFor(() => {
-      const found = canvasElement.querySelectorAll(
+    await waitFor(() => {
+      const bars = canvasElement.querySelectorAll(
         '.recharts-bar-rectangle path',
       )
-      expect(found).toHaveLength(6)
-      return found
+      expect(bars).toHaveLength(6)
+      const plot = (
+        canvasElement.querySelector('[data-slot="chart-plot"]') as Element
+      ).getBoundingClientRect()
+      const bar = (bars[0] as Element).getBoundingClientRect()
+      // Paths can exist before their geometry is ready. The bar starts on
+      // the right of the plot once it has been drawn.
+      expect(bar.right).toBeGreaterThan(plot.left + plot.width * 0.75)
     }, DRAWN)
-    const plot = (
-      canvasElement.querySelector('[data-slot="chart-plot"]') as Element
-    ).getBoundingClientRect()
-    const bar = (bars[0] as Element).getBoundingClientRect()
-    // The bar starts on the right of the plot.
-    expect(bar.right).toBeGreaterThan(plot.left + plot.width * 0.75)
     expect(canvasElement.querySelector('[data-slot="chart"]')).toHaveAttribute(
       'data-dir',
       'rtl',

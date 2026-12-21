@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, waitFor } from 'storybook/test'
 import { SIZES } from '../../constants'
 import { colorOf } from '../../test/colors'
+import { parseColor } from '../../test/contrast'
 import { cutout, photos } from '../../test/photos'
 import { Avatar, AvatarFallback, AvatarImage } from './Avatar'
 
@@ -106,7 +107,7 @@ const resolvedBackground = (background: string, container: Element) => {
   container.appendChild(probe)
   const { backgroundColor } = getComputedStyle(probe)
   probe.remove()
-  return backgroundColor
+  return parseColor(backgroundColor)
 }
 
 /**
@@ -170,12 +171,12 @@ export const Interactive: Story = {
       const fallback = button
         .querySelector('svg')
         ?.closest('.bg-color-2') as Element
-      await expect(getComputedStyle(fallback).backgroundColor).toBe(
-        colorOf('text-color-2', button),
-      )
+      await expect(
+        parseColor(getComputedStyle(fallback).backgroundColor),
+      ).toEqual(parseColor(colorOf('text-color-2', button)))
       const [fill] = hoverValues(fallback, 'background-color')
       // Black/20% on white, opaque: the same gray in both themes.
-      await expect(resolvedBackground(fill, fallback)).toBe(
+      await expect(resolvedBackground(fill, fallback)).toEqual(
         resolvedBackground('color-mix(in srgb, #000 20%, #fff)', fallback),
       )
     })
@@ -208,7 +209,7 @@ export const Interactive: Story = {
         )
         await expect(
           resolvedBackground('var(--avatar-hover-tint)', fallback),
-        ).toBe(
+        ).toEqual(
           resolvedBackground(
             'color-mix(in srgb, #fff 40%, transparent)',
             fallback,

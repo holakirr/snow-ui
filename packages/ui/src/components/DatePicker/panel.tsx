@@ -28,12 +28,7 @@ import { type GridOption, OptionGrid } from './grid'
 import { type HourCycle, partsOf, type Segment } from './segments'
 
 export type PanelView =
-  | 'days'
-  | 'months'
-  | 'years'
-  | 'hours'
-  | 'minutes'
-  | 'seconds'
+  'days' | 'months' | 'years' | 'hours' | 'minutes' | 'seconds'
 
 /** What the days view (the picker's `Calendar`) gets from the panel. */
 export type CalendarViewProps = {

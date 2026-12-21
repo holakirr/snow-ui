@@ -54,7 +54,7 @@
     "@changesets/pre": "^3.0.1",
     "@changesets/read": "^1.1.0",
     "@figma/code-connect": "^2.2.0",
-    "@joshwooding/vite-plugin-react-docgen-typescript": "0.9.1",
+    "@joshwooding/vite-plugin-react-docgen-typescript": "0.7.0",
     "@playwright/test": "1.66.0",
     "@size-limit/esbuild": "^14.3.0",
     "@size-limit/file": "^14.3.0",

@@ -8,12 +8,7 @@ import type {
 export type IconSize = 16 | 20 | 24 | 28 | 32 | 40 | 48 | 80
 
 export type IconWeight =
-  | 'thin'
-  | 'light'
-  | 'regular'
-  | 'bold'
-  | 'fill'
-  | 'duotone'
+  'thin' | 'light' | 'regular' | 'bold' | 'fill' | 'duotone'
 
 /**
  * Preset sizes get autocomplete, but any number (px) or CSS length string is accepted.

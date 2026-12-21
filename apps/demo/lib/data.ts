@@ -127,11 +127,7 @@ export const marketingColors = [
 ] as const
 
 export type OrderStatus =
-  | 'progress'
-  | 'complete'
-  | 'pending'
-  | 'approved'
-  | 'rejected'
+  'progress' | 'complete' | 'pending' | 'approved' | 'rejected'
 
 export type Order = {
   id: string

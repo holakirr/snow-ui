@@ -22,11 +22,7 @@ export type TagState = 'default' | 'active' | 'static'
  * `arrow-right` point left / right in both directions.
  */
 export type TagShape =
-  | 'default'
-  | 'arrow-start'
-  | 'arrow-end'
-  | 'arrow-left'
-  | 'arrow-right'
+  'default' | 'arrow-start' | 'arrow-end' | 'arrow-left' | 'arrow-right'
 
 /**
  * Props for the Tag component.

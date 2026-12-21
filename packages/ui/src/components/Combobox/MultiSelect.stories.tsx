@@ -87,7 +87,7 @@ export const Default: Story = {
         'typescript',
       ])
       await expect(field).toHaveValue('')
-      await expect(page.getByRole('listbox')).toBeVisible()
+      await waitFor(() => expect(page.getByRole('listbox')).toBeVisible())
       await expect(page.getByRole('option', { name: 'React' })).toHaveAttribute(
         'aria-selected',
         'true',

@@ -113,14 +113,18 @@ export const KeyboardNavigation: Story = {
 export const Hover: Story = {
   ...Revenue,
   play: async ({ canvasElement }) => {
-    const ticks = await waitFor(() => {
+    await waitFor(() => {
       const found = canvasElement.querySelectorAll(
         '.recharts-xAxis-tick-labels text',
       )
       expect(found.length).toBeGreaterThan(3)
       return found
     }, DRAWN)
-    hoverChartAt(canvasElement, ticks[3] as Element)
+    await hoverChartAt(
+      canvasElement,
+      () =>
+        canvasElement.querySelectorAll('.recharts-xAxis-tick-labels text')[3],
+    )
     const tooltip = await visibleTooltip(canvasElement)
     await waitFor(() => expect(tooltip).toHaveTextContent('Apr'))
     expect(tooltip).toHaveTextContent('$21,000')
@@ -202,31 +206,30 @@ export const RTL: Story = {
   play: async ({ canvasElement }) => {
     const figure = canvasElement.querySelector('[data-slot="chart"]')
     expect(figure).toHaveAttribute('data-dir', 'rtl')
-    const labels = await waitFor(() => {
-      const found = [
+    await waitFor(() => {
+      const labels = [
         ...canvasElement.querySelectorAll('.recharts-xAxis-tick-labels text'),
       ]
-      expect(found.length).toBe(6)
-      return found
+      expect(labels).toHaveLength(6)
+      const x = (label: Element) => label.getBoundingClientRect().left
+      // January is on the right, June on the left.
+      expect(
+        x(labels.find((label) => label.textContent === 'Jan') as Element),
+      ).toBeGreaterThan(
+        x(labels.find((label) => label.textContent === 'Jun') as Element),
+      )
+      // The value axis is on the right.
+      const yLabel = canvasElement.querySelector(
+        '.recharts-yAxis-tick-labels text',
+      )
+      const plot = canvasElement.querySelector(
+        '[data-slot="chart-plot"]',
+      ) as Element
+      expect(x(yLabel as Element)).toBeGreaterThan(
+        plot.getBoundingClientRect().left +
+          plot.getBoundingClientRect().width / 2,
+      )
     }, DRAWN)
-    const x = (label: Element) => label.getBoundingClientRect().left
-    // January is on the right, June on the left.
-    expect(
-      x(labels.find((label) => label.textContent === 'Jan') as Element),
-    ).toBeGreaterThan(
-      x(labels.find((label) => label.textContent === 'Jun') as Element),
-    )
-    // The value axis is on the right.
-    const yLabel = canvasElement.querySelector(
-      '.recharts-yAxis-tick-labels text',
-    )
-    const plot = canvasElement.querySelector(
-      '[data-slot="chart-plot"]',
-    ) as Element
-    expect(x(yLabel as Element)).toBeGreaterThan(
-      plot.getBoundingClientRect().left +
-        plot.getBoundingClientRect().width / 2,
-    )
     // ← moves forward in time (to the left).
     const surface = await chartSurface(canvasElement)
     surface.focus()

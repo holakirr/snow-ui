@@ -80,7 +80,10 @@ export const TrafficByDevice: Story = {
     expect(bars[0]).toHaveAttribute('fill', 'var(--chart-Linux)')
     expect(bars[3]).toHaveAttribute('fill', 'var(--chart-Windows)')
     // Hover: the tooltip shows the device, with its colour.
-    hoverChartAt(canvasElement, bars[3] as Element)
+    await hoverChartAt(
+      canvasElement,
+      () => canvasElement.querySelectorAll('.recharts-bar-rectangle path')[3],
+    )
     const tooltip = await visibleTooltip(canvasElement)
     await waitFor(() => expect(tooltip).toHaveTextContent('Windows'))
     expect(tooltip).toHaveTextContent('Users30,000')
@@ -164,14 +167,17 @@ export const Grouped: Story = {
       canvasElement.querySelector('[data-slot="chart-legend"]') as HTMLElement,
     )
     expect(legend.getAllByRole('listitem')).toHaveLength(2)
-    const bars = await waitFor(() => {
+    await waitFor(() => {
       const found = canvasElement.querySelectorAll(
         '.recharts-bar-rectangle path',
       )
       expect(found).toHaveLength(12)
       return found
     }, DRAWN)
-    hoverChartAt(canvasElement, bars[1] as Element)
+    await hoverChartAt(
+      canvasElement,
+      () => canvasElement.querySelectorAll('.recharts-bar-rectangle path')[1],
+    )
     const tooltip = await visibleTooltip(canvasElement)
     expect(tooltip).toHaveAttribute('data-variant', 'light')
     await waitFor(() => expect(tooltip).toHaveTextContent('Feb'))
@@ -213,19 +219,19 @@ export const HorizontalRTL: Story = {
   ...Horizontal,
   globals: { dir: 'rtl' },
   play: async ({ canvasElement }) => {
-    const bars = await waitFor(() => {
-      const found = canvasElement.querySelectorAll(
+    await waitFor(() => {
+      const bars = canvasElement.querySelectorAll(
         '.recharts-bar-rectangle path',
       )
-      expect(found).toHaveLength(6)
-      return found
+      expect(bars).toHaveLength(6)
+      const plot = (
+        canvasElement.querySelector('[data-slot="chart-plot"]') as Element
+      ).getBoundingClientRect()
+      const bar = (bars[0] as Element).getBoundingClientRect()
+      // Paths can exist before their geometry is ready. The bar starts on
+      // the right of the plot once it has been drawn.
+      expect(bar.right).toBeGreaterThan(plot.left + plot.width * 0.75)
     }, DRAWN)
-    const plot = (
-      canvasElement.querySelector('[data-slot="chart-plot"]') as Element
-    ).getBoundingClientRect()
-    const bar = (bars[0] as Element).getBoundingClientRect()
-    // The bar starts on the right of the plot.
-    expect(bar.right).toBeGreaterThan(plot.left + plot.width * 0.75)
     expect(canvasElement.querySelector('[data-slot="chart"]')).toHaveAttribute(
       'data-dir',
       'rtl',
@@ -238,18 +244,17 @@ export const RTL: Story = {
   ...Grouped,
   globals: { dir: 'rtl' },
   play: async ({ canvasElement }) => {
-    const labels = await waitFor(() => {
-      const found = [
+    await waitFor(() => {
+      const labels = [
         ...canvasElement.querySelectorAll('.recharts-xAxis-tick-labels text'),
       ]
-      expect(found).toHaveLength(6)
-      return found
+      expect(labels).toHaveLength(6)
+      const left = (text: string) =>
+        (
+          labels.find((label) => label.textContent === text) as Element
+        ).getBoundingClientRect().left
+      expect(left('Jan')).toBeGreaterThan(left('Jun'))
     }, DRAWN)
-    const left = (text: string) =>
-      (
-        labels.find((label) => label.textContent === text) as Element
-      ).getBoundingClientRect().left
-    expect(left('Jan')).toBeGreaterThan(left('Jun'))
   },
 }
 

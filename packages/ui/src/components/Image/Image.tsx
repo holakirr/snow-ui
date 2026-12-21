@@ -7,19 +7,7 @@ import { twMerge } from '../../utils/tw-merge'
  * class.
  */
 export type ImageSize =
-  | 12
-  | 16
-  | 20
-  | 24
-  | 28
-  | 32
-  | 40
-  | 48
-  | 56
-  | 64
-  | 72
-  | 80
-  | 'free'
+  12 | 16 | 20 | 24 | 28 | 32 | 40 | 48 | 56 | 64 | 72 | 80 | 'free'
 
 type SizeSpec = {
   /** The frame's size and corner radius (the kit's, 4 to 20). */

@@ -72,6 +72,13 @@ const storyUrl = (id: string, theme: Theme) => {
  * (`globals: { theme: 'dark' }`) when it pins one.
  */
 async function gotoStory(page: Page, id: string, theme: Theme) {
+  // Storybook can finish the render after a rejected play function. Capture
+  // its errors before navigation so a partial interaction cannot be accepted.
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
   await page.clock.setFixedTime(FIXED_NOW)
   // Only the local Storybook server is reachable: remote images get the
   // placeholder, any other remote request fails right away.
@@ -170,6 +177,7 @@ async function gotoStory(page: Page, id: string, theme: Theme) {
     }
   })
 
+  expect(errors, `${id}: browser and play errors`).toEqual([])
   return renderedTheme
 }
 

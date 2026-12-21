@@ -5,13 +5,7 @@ import { twMerge } from '../../utils/tw-merge'
 
 /** The Figma Chip `Color`: a Secondary colour, or grey. */
 export type ChipColor =
-  | 'purple'
-  | 'indigo'
-  | 'blue'
-  | 'green'
-  | 'orange'
-  | 'red'
-  | 'grey'
+  'purple' | 'indigo' | 'blue' | 'green' | 'orange' | 'red' | 'grey'
 
 /*
  * Per colour: the dot (the Figma Secondary colour), the text and the tint.

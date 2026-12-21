@@ -2,7 +2,7 @@
   "name": "snow-ui-monorepo",
   "private": true,
   "type": "module",
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "workspaces": [
     "packages/*",
     "apps/*"
@@ -48,12 +48,12 @@
     "release": "bun run build && bun scripts/publish.ts"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
+    "@biomejs/biome": "^2.6.11",
     "@changesets/changelog-github": "^2.0.1",
-    "@changesets/cli": "^3.1.0",
+    "@changesets/cli": "^3.2.0",
     "@changesets/pre": "^3.0.1",
     "@changesets/read": "^1.1.0",
-    "@figma/code-connect": "^2.1.1",
+    "@figma/code-connect": "^2.2.0",
     "@joshwooding/vite-plugin-react-docgen-typescript": "0.7.0",
     "@playwright/test": "1.65.2",
     "@size-limit/esbuild": "^14.3.0",
@@ -65,7 +65,7 @@
     "@storybook/addon-vitest": "^11.0.2",
     "@storybook/react-vite": "^11.0.2",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@typescript/native": "npm:typescript@7.0.2",
     "@typescript/typescript6": "^6.0.2",
     "@vitejs/plugin-react": "^6.3.1",
@@ -80,7 +80,7 @@
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.3",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "vitest": "^5.1.2"
   },
   "engines": {

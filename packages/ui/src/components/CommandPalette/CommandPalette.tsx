@@ -26,8 +26,7 @@ import { Typography } from '../Text'
  * Check `event.metaKey` / `event.ctrlKey` to open the result in a new tab.
  */
 export type CommandPaletteSelectEvent =
-  | KeyboardEvent<HTMLElement>
-  | MouseEvent<HTMLElement>
+  KeyboardEvent<HTMLElement> | MouseEvent<HTMLElement>
 
 /**
  * An item of the CommandPalette list.

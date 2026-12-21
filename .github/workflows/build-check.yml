@@ -494,7 +494,7 @@ jobs:
 
       - name: Visual regression tests
         if: steps.baselines.outputs.present == 'true'
-        run: bun run visual:test
+        run: bun run visual:test --max-failures=5
 
       - name: Upload visual diffs
         if: ${{ failure() && steps.baselines.outputs.present == 'true' }}

@@ -113,14 +113,18 @@ export const KeyboardNavigation: Story = {
 export const Hover: Story = {
   ...Revenue,
   play: async ({ canvasElement }) => {
-    const ticks = await waitFor(() => {
+    await waitFor(() => {
       const found = canvasElement.querySelectorAll(
         '.recharts-xAxis-tick-labels text',
       )
       expect(found.length).toBeGreaterThan(3)
       return found
     }, DRAWN)
-    await hoverChartAt(canvasElement, ticks[3] as Element)
+    await hoverChartAt(
+      canvasElement,
+      () =>
+        canvasElement.querySelectorAll('.recharts-xAxis-tick-labels text')[3],
+    )
     const tooltip = await visibleTooltip(canvasElement)
     await waitFor(() => expect(tooltip).toHaveTextContent('Apr'))
     expect(tooltip).toHaveTextContent('$21,000')

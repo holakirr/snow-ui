@@ -70,12 +70,15 @@ export const TrafficByLocation: Story = {
       within(table).getByRole('columnheader', { name: 'Visits (%)' }),
     ).toBeInTheDocument()
     // Hovering a slice shows its value.
-    const sectors = await waitFor(() => {
+    await waitFor(() => {
       const found = canvasElement.querySelectorAll('.recharts-pie-sector path')
       expect(found).toHaveLength(4)
       return found
     }, DRAWN)
-    await hoverChartAt(canvasElement, sectors[1] as Element)
+    await hoverChartAt(
+      canvasElement,
+      () => canvasElement.querySelectorAll('.recharts-pie-sector path')[1],
+    )
     const tooltip = await visibleTooltip(canvasElement)
     await waitFor(() => expect(tooltip).toHaveTextContent('Canada22.8'))
     // End without focus or hover: the screenshot of the story must

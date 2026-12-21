@@ -46,33 +46,39 @@ export const visibleTooltip = (canvasElement: HTMLElement) =>
  */
 export const hoverChartAt = async (
   canvasElement: HTMLElement,
-  target: Element,
+  findTarget: () => Element | null | undefined,
 ) => {
-  const wrapper = canvasElement.querySelector('.recharts-wrapper')
-  if (!wrapper) throw new Error('No chart')
-  const rect = await waitFor(() => {
-    const bounds = target.getBoundingClientRect()
-    expect(bounds.width).toBeGreaterThan(0)
-    expect(bounds.height).toBeGreaterThan(0)
-    return bounds
+  // Font/layout updates can replace SVG nodes. Query the current mark on
+  // each attempt instead of retaining a detached pre-layout path.
+  await waitFor(() => {
+    expect(canvasElement.querySelector('[data-slot="chart"]')).toHaveAttribute(
+      'data-chart-ready',
+    )
+    const wrapper = canvasElement.querySelector('.recharts-wrapper')
+    const target = findTarget()
+    expect(wrapper).not.toBeNull()
+    expect(target).toBeTruthy()
+    const rect = (target as Element).getBoundingClientRect()
+    expect(rect.width).toBeGreaterThan(0)
+    expect(rect.height).toBeGreaterThan(0)
+    // Axis labels provide only x; keep y inside the plot area.
+    const surface = (wrapper as Element).getBoundingClientRect()
+    const insideY =
+      rect.top > surface.top && rect.bottom < surface.bottom - 40
+        ? rect.top + rect.height / 2
+        : surface.top + surface.height / 2
+    const init = {
+      bubbles: true,
+      clientX: rect.left + rect.width / 2,
+      clientY: insideY,
+    }
+    // Pie sectors listen on the mark; axis tooltips listen on the wrapper.
+    ;(target as Element).dispatchEvent(new MouseEvent('mouseover', init))
+    ;(target as Element).dispatchEvent(new MouseEvent('mousemove', init))
+    const tooltip = canvasElement.querySelector('.recharts-tooltip-wrapper')
+    expect(tooltip).not.toBeNull()
+    expect(getComputedStyle(tooltip as Element).visibility).toBe('visible')
   }, DRAWN)
-  // Recharts ignores the pointer outside the plot area: an axis label only
-  // gives the x position.
-  const surface = wrapper.getBoundingClientRect()
-  const insideY =
-    rect.top > surface.top && rect.bottom < surface.bottom - 40
-      ? rect.top + rect.height / 2
-      : surface.top + surface.height / 2
-  const init = {
-    bubbles: true,
-    clientX: rect.left + rect.width / 2,
-    clientY: insideY,
-  }
-  // On the element itself: pie sectors listen for it (item tooltips); the
-  // events bubble to the wrapper, which tracks the pointer (axis tooltips).
-  // React derives onMouseEnter from mouseover.
-  target.dispatchEvent(new MouseEvent('mouseover', init))
-  target.dispatchEvent(new MouseEvent('mousemove', init))
 }
 
 /** Moves the pointer out of the chart. */

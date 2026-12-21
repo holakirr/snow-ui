@@ -80,7 +80,10 @@ export const TrafficByDevice: Story = {
     expect(bars[0]).toHaveAttribute('fill', 'var(--chart-Linux)')
     expect(bars[3]).toHaveAttribute('fill', 'var(--chart-Windows)')
     // Hover: the tooltip shows the device, with its colour.
-    await hoverChartAt(canvasElement, bars[3] as Element)
+    await hoverChartAt(
+      canvasElement,
+      () => canvasElement.querySelectorAll('.recharts-bar-rectangle path')[3],
+    )
     const tooltip = await visibleTooltip(canvasElement)
     await waitFor(() => expect(tooltip).toHaveTextContent('Windows'))
     expect(tooltip).toHaveTextContent('Users30,000')
@@ -164,14 +167,17 @@ export const Grouped: Story = {
       canvasElement.querySelector('[data-slot="chart-legend"]') as HTMLElement,
     )
     expect(legend.getAllByRole('listitem')).toHaveLength(2)
-    const bars = await waitFor(() => {
+    await waitFor(() => {
       const found = canvasElement.querySelectorAll(
         '.recharts-bar-rectangle path',
       )
       expect(found).toHaveLength(12)
       return found
     }, DRAWN)
-    await hoverChartAt(canvasElement, bars[1] as Element)
+    await hoverChartAt(
+      canvasElement,
+      () => canvasElement.querySelectorAll('.recharts-bar-rectangle path')[1],
+    )
     const tooltip = await visibleTooltip(canvasElement)
     expect(tooltip).toHaveAttribute('data-variant', 'light')
     await waitFor(() => expect(tooltip).toHaveTextContent('Feb'))

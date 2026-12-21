@@ -1,5 +1,11 @@
 # @holakirr/snow-ui-charts
 
+## 0.2.7
+
+### Patch Changes
+
+- [#357](https://github.com/holakirr/snow-ui/pull/357) [`97c52b8`](https://github.com/holakirr/snow-ui/commit/97c52b80bb9d4d8bf3820bdae33e1558e1af45c4) Thanks [@holakirr](https://github.com/holakirr)! - Update compatible runtime dependencies and package build tooling while preserving the supported docgen pipeline and chart size budgets.
+
 ## 0.2.6
 
 ### Patch Changes

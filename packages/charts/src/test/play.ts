@@ -44,10 +44,18 @@ export const visibleTooltip = (canvasElement: HTMLElement) =>
  * Moves the pointer over an element of the chart (a bar, a point): Recharts
  * reads the pointer position from mousemove events on its wrapper.
  */
-export const hoverChartAt = (canvasElement: HTMLElement, target: Element) => {
+export const hoverChartAt = async (
+  canvasElement: HTMLElement,
+  target: Element,
+) => {
   const wrapper = canvasElement.querySelector('.recharts-wrapper')
   if (!wrapper) throw new Error('No chart')
-  const rect = target.getBoundingClientRect()
+  const rect = await waitFor(() => {
+    const bounds = target.getBoundingClientRect()
+    expect(bounds.width).toBeGreaterThan(0)
+    expect(bounds.height).toBeGreaterThan(0)
+    return bounds
+  }, DRAWN)
   // Recharts ignores the pointer outside the plot area: an axis label only
   // gives the x position.
   const surface = wrapper.getBoundingClientRect()

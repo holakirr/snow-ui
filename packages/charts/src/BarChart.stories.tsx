@@ -80,7 +80,7 @@ export const TrafficByDevice: Story = {
     expect(bars[0]).toHaveAttribute('fill', 'var(--chart-Linux)')
     expect(bars[3]).toHaveAttribute('fill', 'var(--chart-Windows)')
     // Hover: the tooltip shows the device, with its colour.
-    hoverChartAt(canvasElement, bars[3] as Element)
+    await hoverChartAt(canvasElement, bars[3] as Element)
     const tooltip = await visibleTooltip(canvasElement)
     await waitFor(() => expect(tooltip).toHaveTextContent('Windows'))
     expect(tooltip).toHaveTextContent('Users30,000')
@@ -171,7 +171,7 @@ export const Grouped: Story = {
       expect(found).toHaveLength(12)
       return found
     }, DRAWN)
-    hoverChartAt(canvasElement, bars[1] as Element)
+    await hoverChartAt(canvasElement, bars[1] as Element)
     const tooltip = await visibleTooltip(canvasElement)
     expect(tooltip).toHaveAttribute('data-variant', 'light')
     await waitFor(() => expect(tooltip).toHaveTextContent('Feb'))
@@ -238,18 +238,17 @@ export const RTL: Story = {
   ...Grouped,
   globals: { dir: 'rtl' },
   play: async ({ canvasElement }) => {
-    const labels = await waitFor(() => {
-      const found = [
+    await waitFor(() => {
+      const labels = [
         ...canvasElement.querySelectorAll('.recharts-xAxis-tick-labels text'),
       ]
-      expect(found).toHaveLength(6)
-      return found
+      expect(labels).toHaveLength(6)
+      const left = (text: string) =>
+        (
+          labels.find((label) => label.textContent === text) as Element
+        ).getBoundingClientRect().left
+      expect(left('Jan')).toBeGreaterThan(left('Jun'))
     }, DRAWN)
-    const left = (text: string) =>
-      (
-        labels.find((label) => label.textContent === text) as Element
-      ).getBoundingClientRect().left
-    expect(left('Jan')).toBeGreaterThan(left('Jun'))
   },
 }
 

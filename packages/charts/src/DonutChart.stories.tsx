@@ -75,7 +75,7 @@ export const TrafficByLocation: Story = {
       expect(found).toHaveLength(4)
       return found
     }, DRAWN)
-    hoverChartAt(canvasElement, sectors[1] as Element)
+    await hoverChartAt(canvasElement, sectors[1] as Element)
     const tooltip = await visibleTooltip(canvasElement)
     await waitFor(() => expect(tooltip).toHaveTextContent('Canada22.8'))
     // End without focus or hover: the screenshot of the story must

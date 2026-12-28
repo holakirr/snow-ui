@@ -3,13 +3,19 @@ import type { Manifest, ManifestItem } from './plan'
 import { importPrefix } from './util'
 
 const SECTIONS: [string, (item: ManifestItem) => boolean][] = [
+  ['Starters', (item) => item.type === 'registry:block'],
   ['Components', (item) => item.type === 'registry:ui'],
   ['Hooks', (item) => item.type === 'registry:hook'],
   ['Utilities', (item) => item.type === 'registry:lib'],
   [
     'Theme and bundles',
     (item) =>
-      !['registry:ui', 'registry:hook', 'registry:lib'].includes(item.type),
+      ![
+        'registry:block',
+        'registry:ui',
+        'registry:hook',
+        'registry:lib',
+      ].includes(item.type),
   ],
 ]
 

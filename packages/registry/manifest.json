@@ -1492,6 +1492,72 @@
       "exports": ["twMerge"]
     },
     {
+      "name": "admin-starter",
+      "type": "registry:block",
+      "title": "Snow UI Admin Starter",
+      "description": "Editable Admin page with sample data, local theme switching and scoped CSS.",
+      "dependencies": ["@holakirr/snow-ui"],
+      "extra": {
+        "docs": "Import '@holakirr/snow-ui/index.css' once in your app entry point. Guide: https://snow-ui.holakirr.com/?path=/docs/guides-admin-starter--docs",
+        "files": [
+          {
+            "path": "AdminStarter.tsx",
+            "type": "registry:file",
+            "target": "@components/snow-admin/AdminStarter.tsx"
+          },
+          {
+            "path": "AdminStarter.css",
+            "type": "registry:file",
+            "target": "@components/snow-admin/AdminStarter.css"
+          }
+        ]
+      }
+    },
+    {
+      "name": "crm-starter",
+      "type": "registry:block",
+      "title": "Snow UI CRM Starter",
+      "description": "Editable CRM page with sample data, local theme switching and scoped CSS.",
+      "dependencies": ["@holakirr/snow-ui"],
+      "extra": {
+        "docs": "Import '@holakirr/snow-ui/index.css' once in your app entry point. Guide: https://snow-ui.holakirr.com/?path=/docs/guides-crm-starter--docs",
+        "files": [
+          {
+            "path": "CrmStarter.tsx",
+            "type": "registry:file",
+            "target": "@components/snow-crm/CrmStarter.tsx"
+          },
+          {
+            "path": "CrmStarter.css",
+            "type": "registry:file",
+            "target": "@components/snow-crm/CrmStarter.css"
+          }
+        ]
+      }
+    },
+    {
+      "name": "saas-starter",
+      "type": "registry:block",
+      "title": "Snow UI SaaS Starter",
+      "description": "Editable SaaS page with sample data, local theme switching and scoped CSS.",
+      "dependencies": ["@holakirr/snow-ui"],
+      "extra": {
+        "docs": "Import '@holakirr/snow-ui/index.css' once in your app entry point. Guide: https://snow-ui.holakirr.com/?path=/docs/guides-saas-starter--docs",
+        "files": [
+          {
+            "path": "SaasStarter.tsx",
+            "type": "registry:file",
+            "target": "@components/snow-saas/SaasStarter.tsx"
+          },
+          {
+            "path": "SaasStarter.css",
+            "type": "registry:file",
+            "target": "@components/snow-saas/SaasStarter.css"
+          }
+        ]
+      }
+    },
+    {
       "name": "snow-ui",
       "type": "registry:base",
       "title": "SnowUI",

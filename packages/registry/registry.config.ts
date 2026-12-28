@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig } from './src/config'
 
 const SITE = 'https://snow-ui.holakirr.com'
@@ -119,7 +120,38 @@ export default defineConfig({
     return `import { ${name} } from '@/components/snow-ui/${item.import}'`
   },
 
+  readExtraFile: (path) => {
+    const source = readFileSync(
+      new URL(`../../docs/${path}`, import.meta.url),
+      'utf8',
+    )
+    const license = readFileSync(
+      new URL('../../LICENSE', import.meta.url),
+      'utf8',
+    )
+    // A leading comment is dropped by shadcn when it rewrites TSX imports.
+    return `${source}\n/*\n${license}*/\n`
+  },
   extraItems: ({ url, namespace, items }) => [
+    ...(
+      [
+        ['admin', 'AdminStarter', 'Admin'],
+        ['crm', 'CrmStarter', 'CRM'],
+        ['saas', 'SaasStarter', 'SaaS'],
+      ] as const
+    ).map(([slug, component, title]) => ({
+      name: `${slug}-starter`,
+      type: 'registry:block' as const,
+      title: `Snow UI ${title} Starter`,
+      description: `Editable ${title} page with sample data, local theme switching and scoped CSS.`,
+      dependencies: ['@holakirr/snow-ui'],
+      docs: `Import '@holakirr/snow-ui/index.css' once in your app entry point. Guide: ${SITE}/?path=/docs/guides-${slug}-starter--docs`,
+      files: ['tsx', 'css'].map((ext) => ({
+        path: `${component}.${ext}`,
+        type: 'registry:file' as const,
+        target: `@components/snow-${slug}/${component}.${ext}`,
+      })),
+    })),
     {
       name: 'snow-ui',
       type: 'registry:base',

@@ -173,6 +173,16 @@ export function renderRegistry(
 
   const items = manifest.items.map((item): RegistryItem => {
     const extra = item.extra ? (extras.get(item.name) ?? item.extra) : undefined
+    for (const { path } of extra?.files ?? []) {
+      if (
+        !config.readExtraFile ||
+        !/^[\w-]+\.[\w-]+$/.test(path) ||
+        files.has(path)
+      ) {
+        throw new RegistryError(`Invalid or duplicate extra file: ${path}`)
+      }
+      files.set(path, config.readExtraFile(path))
+    }
     const itemFiles: NonNullable<RegistryItem['files']> = (
       item.files ?? []
     ).map((file) => ({

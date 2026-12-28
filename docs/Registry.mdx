@@ -15,6 +15,18 @@ Besides the npm package, every component is available as source code you copy in
 
 The public registry is built from the approved release revision and published independently of this site, never from unreleased `main`; each item's JSON records the package version and commit it was built from (`meta`).
 
+## Starter pages
+
+In a React 19 TypeScript project initialized with shadcn, choose a page:
+
+```sh
+npx shadcn@latest add @snow-ui/admin-starter
+npx shadcn@latest add @snow-ui/crm-starter
+npx shadcn@latest add @snow-ui/saas-starter
+```
+
+Each command installs `@holakirr/snow-ui` and copies a TSX file and its CSS into `components/snow-admin`, `components/snow-crm` or `components/snow-saas`. These pages use the npm components and work with the default `base-nova` style. Import `@holakirr/snow-ui/index.css` once in your app entry point, or use the full `theme.css` and fonts setup below. The [Admin](?path=/docs/guides-admin-starter--docs), [CRM](?path=/docs/guides-crm-starter--docs) and [SaaS](?path=/docs/guides-saas-starter--docs) guides include direct URLs and import examples.
+
 ## New project
 
 In a project with Tailwind CSS v4 and React 19 (Next.js, Vite…), initialize with the SnowUI base, then add components:

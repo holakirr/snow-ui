@@ -11,9 +11,13 @@
     sans-serif;
   overflow-wrap: anywhere;
 }
+/* shadcn's inline bg-primary reads --primary from the host page.
+   Keep the host's light primary when both themes are light. */
+.dark .snow-saas[data-theme="light"] {
+  --primary: var(--color-black);
+}
 .snow-saas[data-theme="dark"] {
   color-scheme: dark;
-  /* shadcn's inline bg-primary reads --primary instead of --color-primary. */
   --primary: var(--color-indigo, #adadfb);
 }
 .snow-saas :is(header, footer, li, .ss-period) {

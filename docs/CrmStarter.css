@@ -13,9 +13,13 @@
   border-radius: 20px;
   color-scheme: light;
 }
+/* shadcn's inline bg-primary reads --primary from the host page.
+   Keep the host's light primary when both themes are light. */
+.dark .snow-crm[data-theme="light"] {
+  --primary: var(--color-black);
+}
 .snow-crm[data-theme="dark"] {
   color-scheme: dark;
-  /* shadcn's inline bg-primary reads --primary instead of --color-primary. */
   --primary: var(--color-indigo, #adadfb);
 }
 .snow-crm .sc-row {

@@ -13,13 +13,15 @@ bun packages/registry/smoke/smoke.ts --app next --app vite   # install every ite
 1. **Plan** (`src/plan.ts`, ts-morph): loads the runtime modules of `packages/ui/src` (stories, tests, MDX, Figma templates, test helpers and the package entry points excluded) and their import graph, and groups them into items by the rules in `registry.config.ts`:
    - every component module (a PascalCase `.tsx` that its directory's `index.ts` re-exports) is a `registry:ui` item with the private files of the directory it imports (`components/Popover/{Popover.tsx,surface.ts}` → `popover`; `components/Input/Checkbox.tsx` → `checkbox`). Directory `index.ts` files never ship, so a directory that gains a component (as `SnowUIProvider` did with `ThemeScope`) doesn't change the files or import paths of its existing items;
    - `hooks/*.ts` → one `registry:hook` each; `react-hook-form.tsx` → `react-hook-form`; `utils/`, `constants/`, `types/` → the `registry:lib` items `snow-core` (tw-merge with the token scales, slot helpers, constants, types), `snow-date`, `snow-slot-host`;
-   - config items: `snow-ui` (`registry:base`, the theme), `all` (every generated item), `snow-ui-charts` (the npm charts package).
+   - config items: `admin-starter`, `crm-starter` and `saas-starter` (standalone blocks from `docs/*Starter.tsx` and their stylesheets, using the npm package), `snow-ui` (`registry:base`, the theme), `all` (every generated item), `snow-ui-charts` (the npm charts package).
 
    A new component directory is picked up automatically; a new top-level module fails the generation until a rule covers it. `registryDependencies` come from the relative imports, npm `dependencies` from the bare ones (version ranges from `packages/ui/package.json` at build time).
-2. **Manifest** (`manifest.json`, committed): the items, files, dependencies, import paths and docs ids — no versions and no descriptions, so only a change of the import graph makes it stale. Storybook's `InstallTabs` reads it.
-3. **Build** (`src/build.ts`): stages the files with the licence header and the barrel rewrites (below) in `.build/`, writes `registry.json`, validates it (zod schemas from `shadcn/schema`, `shadcn registry validate`) and runs `shadcn build` (pinned `shadcn@4.21.4`) into `/r/`, plus `llms.txt`.
+2. **Manifest** (`manifest.json`, committed): the items, files, dependencies, import paths, docs ids and configured extra items. The build resolves package versions. Storybook's `InstallTabs` reads it.
+3. **Build** (`src/build.ts`): stages the files with the licence header and the barrel rewrites (below) in `.build/`, writes `registry.json`, validates it (zod schemas from `shadcn/schema`, `shadcn registry validate`) and runs `shadcn build` (version pinned in `package.json`) into `/r/`, plus `llms.txt`.
 
-Files keep their place below `packages/ui/src` in the user's project (`target: "@components/snow-ui/<path>"`): `import { Button } from '@/components/snow-ui/components/Button/Button'`. Those paths are public API from the first release: renaming them later is a breaking change for everyone who copied the code.
+The three Starter blocks install into `@components/snow-{admin,crm,saas}`. The Storybook build copies their generated JSON to the original top-level URLs.
+
+Component files keep their place below `packages/ui/src` in the user's project (`target: "@components/snow-ui/<path>"`): `import { Button } from '@/components/snow-ui/components/Button/Button'`. Those paths are public API from the first release: renaming them later is a breaking change for everyone who copied the code.
 
 ## Spike findings (shadcn 4.21.0, Next 16.3.7, Vite 8.3 + TypeScript 6.0, Tailwind 4.3.3)
 

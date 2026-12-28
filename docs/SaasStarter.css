@@ -13,6 +13,8 @@
 }
 .snow-saas[data-theme="dark"] {
   color-scheme: dark;
+  /* shadcn's inline bg-primary reads --primary instead of --color-primary. */
+  --primary: var(--color-indigo, #adadfb);
 }
 .snow-saas :is(header, footer, li, .ss-period) {
   display: flex;

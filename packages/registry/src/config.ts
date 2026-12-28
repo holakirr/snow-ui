@@ -68,11 +68,12 @@ export interface BuildContext {
   version: string
 }
 
-/** An item without source files: a base, an aggregate, an npm-only item. */
+/** An item outside the package module graph, such as a base or a starter. */
 export type ExtraItem = Omit<
   RegistryItem,
   'files' | 'registryDependencies' | 'dependencies'
 > & {
+  files?: { path: string; type: 'registry:file'; target: string }[]
   /** npm packages, without versions: the build adds the ranges. */
   dependencies?: string[]
   /** Item names of this registry, or `@namespace/name` / URLs of others. */
@@ -139,8 +140,10 @@ export interface RegistryConfig {
     import?: string
     exports?: string[]
   }) => string | undefined
+  /** Read an extra item's file by its staged name. */
+  readExtraFile?: (path: string) => string
   /**
-   * Items without source files. `registryDependencies` name items of this
+   * Items outside the package module graph. `registryDependencies` name items of this
    * registry (the build turns them into URLs or namespaced references).
    */
   extraItems?: (

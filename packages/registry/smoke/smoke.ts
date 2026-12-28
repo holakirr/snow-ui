@@ -270,6 +270,9 @@ import { Button } from '@/components/snow-ui/components/Button/Button'
 import { SnowUIProvider } from '@/components/snow-ui/components/SnowUIProvider/SnowUIProvider'
 import { Typography } from '@/components/snow-ui/components/Text/Text'
 import { Sparkline } from '@holakirr/snow-ui-charts'
+import { AdminStarter } from '@/components/snow-admin/AdminStarter'
+import { CrmStarter } from '@/components/snow-crm/CrmStarter'
+import { SaasStarter } from '@/components/snow-saas/SaasStarter'
 
 const modules: Record<string, object> = {
 ${modules.map((item, i) => `  ${JSON.stringify(item.name)}: m${i},`).join('\n')}
@@ -285,6 +288,9 @@ export function Smoke() {
           <a href="/" />
         </Button>
         <Sparkline data={[1, 3, 2, 5]} title="Trend" />
+        <AdminStarter />
+        <CrmStarter />
+        <SaasStarter />
         <pre>
           {Object.entries(modules)
             .map(([name, m]) => \`\${name}: \${Object.keys(m).length}\`)
@@ -499,7 +505,17 @@ async function measureTheme(ctx: Context, app: string, stylesheet: string) {
 }
 
 const addEverything = (ctx: Context, app: string) =>
-  shadcn(ctx, app, 'add', '@snow-ui/all', '@snow-ui/snow-ui-charts', '--yes')
+  shadcn(
+    ctx,
+    app,
+    'add',
+    '@snow-ui/all',
+    '@snow-ui/snow-ui-charts',
+    '@snow-ui/admin-starter',
+    '@snow-ui/crm-starter',
+    '@snow-ui/saas-starter',
+    '--yes',
+  )
 
 async function smokeNext(ctx: Context) {
   log('next: create-next-app, shadcn init (SnowUI base), add every item')

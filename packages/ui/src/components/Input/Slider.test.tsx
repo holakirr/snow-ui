@@ -433,6 +433,46 @@ describe('Slider range keyboard controls', () => {
     expect(first).toHaveFocus()
     expect(callback).not.toHaveBeenCalled()
   })
+  it.each([true, false])(
+    'keeps focus when minimum spacing blocks End with preserveThumbOrder=%s',
+    (preserveThumbOrder) => {
+      const callback = vi.fn()
+      render(
+        <Slider
+          defaultValue={[70, 100]}
+          step={30}
+          minStepsBetweenThumbs={1}
+          preserveThumbOrder={preserveThumbOrder}
+          onValueChange={callback}
+          onValueCommit={callback}
+        />,
+      )
+      const [first] = screen.getAllByRole('slider')
+      first.focus()
+      fireEvent.keyDown(first, { key: 'End' })
+      expect(first).toHaveFocus()
+      expect(callback).not.toHaveBeenCalled()
+    },
+  )
+
+  it('moves a single step to Home even when the maximum is much larger', () => {
+    const callback = vi.fn()
+    render(
+      <Slider
+        defaultValue={[0.0001, 80]}
+        max={1e12}
+        step={0.0001}
+        onValueCommit={callback}
+      />,
+    )
+    const [first, last] = screen.getAllByRole('slider')
+    last.focus()
+    fireEvent.keyDown(last, { key: 'Home' })
+    expect(first).toHaveFocus()
+    expect(first).toHaveAttribute('aria-valuenow', '0')
+    expect(callback).toHaveBeenCalledExactlyOnceWith([0, 80])
+  })
+
   it('lets a consumer cancel range keys before moving focus or updating values', () => {
     const callback = vi.fn()
     const cancel = vi.fn((event: React.KeyboardEvent) => event.preventDefault())

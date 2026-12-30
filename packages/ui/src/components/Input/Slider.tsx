@@ -63,6 +63,38 @@ const thumbLabel = (
   return messages.thumb(label, index + 1, count)
 }
 
+// Use the step and origin precision, including steps in exponential form.
+// A tolerance based on max alone could swallow a complete step near min.
+const decimals = (value: number) => {
+  const [digits, exponent = '0'] = String(value).split('e')
+  return Math.max(0, (digits.split('.')[1]?.length ?? 0) - Number(exponent))
+}
+
+// End snaps to the closest step before Radix applies the minimum spacing.
+// A blocked step must not move focus, even if max itself is off the grid.
+const atEnd = (
+  values: number[],
+  min: number,
+  max: number,
+  { step = 1, minStepsBetweenThumbs = 0, preserveThumbOrder }: SliderProps,
+) => {
+  const last = values[values.length - 1]
+  const previous = values[values.length - 2]
+  const scale = 10 ** Math.max(decimals(min), decimals(step))
+  const snapped = min + Math.round((max - min) / step) * step
+  const rounded = Number.isFinite(snapped * scale)
+    ? Math.round(snapped * scale) / scale
+    : snapped
+  const end = Math.min(max, rounded)
+  const gap = minStepsBetweenThumbs * step
+  const tolerance =
+    Number.EPSILON * 4 * Math.max(Math.abs(previous), Math.abs(end), gap)
+  if (end - previous < gap - tolerance) {
+    return !preserveThumbOrder || Math.abs(last - previous - gap) <= tolerance
+  }
+  return last === end
+}
+
 /** A value's position between `min` and `max`, in percent (as Radix). */
 const percentOf = (value: number, min: number, max: number): number =>
   max > min
@@ -296,12 +328,7 @@ const Slider: FC<SliderProps> = ({
     if (range && (key === 'Home' || key === 'End')) {
       const first = key === 'Home'
       const index = first ? 0 : values.length - 1
-      // An upper bound between steps can snap to the step just below it.
-      const step = props.step ?? 1
-      const end = Math.min(max, min + Math.round((max - min) / step) * step)
-      const rounding =
-        Number.EPSILON * Math.max(Math.abs(min), Math.abs(max)) * 2
-      if (Math.abs(values[index] - (first ? min : end)) <= rounding) {
+      if (first ? values[0] === min : atEnd(values, min, max, props)) {
         event.preventDefault()
         return
       }

@@ -77,11 +77,27 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+// Registering a custom Radix anchor can remount the trigger. Keep the
+// element only if a fresh role query still finds it after the first paint.
+const mountedField = (getField: () => HTMLElement) =>
+  waitFor(async () => {
+    const field = getField()
+    await new Promise<void>((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+    )
+    if (!field.isConnected || getField() !== field) {
+      throw new Error('DatePicker trigger changed during mount')
+    }
+    return field
+  })
+
 export const Default: Story = {
   args: { defaultValue: new Date(2025, 0, 20) },
   play: async ({ args, canvas, canvasElement, userEvent, step }) => {
     const page = within(canvasElement.ownerDocument.body)
-    const field = canvas.getByRole('combobox', { name: 'Due date' })
+    const field = await mountedField(() =>
+      canvas.getByRole('combobox', { name: 'Due date' }),
+    )
     await expect(field).toHaveTextContent('Jan 20, 2025')
     await expect(field).toHaveAttribute('aria-haspopup', 'dialog')
 
@@ -299,7 +315,9 @@ export const MinMaxAndDisabledDates: Story = {
   play: async ({ canvas, canvasElement, userEvent }) => {
     const page = within(canvasElement.ownerDocument.body)
     await userEvent.click(
-      canvas.getByRole('combobox', { name: 'Delivery date' }),
+      await mountedField(() =>
+        canvas.getByRole('combobox', { name: 'Delivery date' }),
+      ),
     )
     const dialog = await page.findByRole('dialog')
     await expect(
@@ -467,7 +485,9 @@ export const InForm: Story = {
   render: () => <FormExample />,
   play: async ({ canvas, canvasElement, userEvent, step }) => {
     const page = within(canvasElement.ownerDocument.body)
-    const field = canvas.getByRole('combobox', { name: 'Due date' })
+    const field = await mountedField(() =>
+      canvas.getByRole('combobox', { name: 'Due date' }),
+    )
 
     await step(
       'submitting it empty shows the error and focuses it',

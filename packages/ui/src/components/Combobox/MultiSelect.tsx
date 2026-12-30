@@ -238,8 +238,7 @@ const MultiSelect: FC<MultiSelectProps> = ({
           ref={fieldRef}
           className={twMerge(
             comboboxFieldClasses,
-            // The tags wrap: 4px apart, 20px high, in a field at least as
-            // high as the Input (44px).
+            // Keep the field at least as high as the Input (44px).
             'min-h-11',
             comboboxInvalidClasses,
             readOnly && comboboxStaticClasses,
@@ -258,7 +257,10 @@ const MultiSelect: FC<MultiSelectProps> = ({
               {startContent}
             </span>
           )}
-          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+          {/* Leave 1px between the 24px remove targets on adjacent rows.
+              With 20px tags and a 4px gap, a click on the bottom edge
+              can remove the tag below while the font is loading. */}
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1 gap-y-1.25">
             {values.map((item, index) => (
               <Tag
                 key={item}

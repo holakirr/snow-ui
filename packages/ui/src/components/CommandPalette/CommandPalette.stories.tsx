@@ -3,7 +3,7 @@ import { FileTextIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { type ComponentProps, useEffect, useState } from 'react'
 import { expect, fn, waitFor, within } from 'storybook/test'
-import { expectClosed } from '../../test/animations'
+import { animationsEnded, expectClosed } from '../../test/animations'
 import { colorOf } from '../../test/colors'
 import { sourcePortraits } from '../../test/photos'
 import { Avatar, AvatarFallback, AvatarImage } from '../Avatar'
@@ -399,6 +399,7 @@ export const SearchResults: Story = {
       const count = within(dialog).getByText('105 results')
       await expect(count).toHaveAttribute('role', 'status')
       await expect(getComputedStyle(count).fontSize).toBe('12px')
+      await animationsEnded(count)
       await expect(getComputedStyle(count).color).toBe(
         colorOf('text-secondary', dialog),
       )

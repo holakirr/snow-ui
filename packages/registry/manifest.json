@@ -625,7 +625,7 @@
       "type": "registry:ui",
       "title": "RadioGroup",
       "files": ["components/Input/RadioGroup.tsx"],
-      "dependencies": ["@radix-ui/react-radio-group"],
+      "dependencies": ["@radix-ui/react-radio-group", "@radix-ui/react-slot"],
       "registryDependencies": ["snow-core"],
       "import": "components/Input/RadioGroup",
       "exports": ["RadioGroup", "RadioGroupItem"],

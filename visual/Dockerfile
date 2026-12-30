@@ -12,4 +12,4 @@
 # here and in build-check.yml (scripts/workflows.test.ts, and so the build
 # job, fails while they disagree), and regenerate the baselines:
 #   docker buildx imagetools inspect mcr.microsoft.com/playwright:v<version>-noble
-FROM mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
+FROM mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199

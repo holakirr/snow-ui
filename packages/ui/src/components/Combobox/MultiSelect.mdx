@@ -37,7 +37,7 @@ const skills: ComboboxOption[] = [
 
 ## Anatomy
 
-1. **Field**: the Figma Input field, at least 44px high; it grows as the tags wrap onto more lines (4px apart). `className` and `style` style it.
+1. **Field**: the Figma Input field, at least 44px high; it grows as the tags wrap onto more lines (4px between tags, 5px between rows to separate the remove buttons’ hit areas). `className` and `style` style it.
 2. **Tags**: one static [Tag](?path=/docs/components-tag--docs) per picked option, in the order they were picked, each with a remove button.
 3. **Input**: an `<input role="combobox">` after the tags, at least 64px wide, with the text being typed. The `placeholder` shows while nothing is picked.
 4. **Spinner**, **clear button** and **chevron**: as in Combobox. The clear button removes every tag.

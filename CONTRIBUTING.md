@@ -12,7 +12,7 @@ The [Build Check](.github/workflows/build-check.yml) workflow runs every gate be
 
 `bun run test` runs each package's Vitest suite (jsdom, Testing Library): `*.test.ts(x)` files next to the code under test, configured in `packages/*/vitest.config.ts`. `bun run --filter @holakirr/snow-ui test:watch` / `test:coverage` are the watch and coverage variants.
 
-The charts' tests (`packages/charts`) render Recharts in jsdom, which has no layout: `src/test/setup.ts` stubs `ResizeObserver` and `getBoundingClientRect` (a 600×240 container, about 7px per character for tick labels) and reports `prefers-reduced-motion: reduce`, so Recharts draws the final state without animating. Tooltips on hover and keyboard focus are tested in the stories' `play` functions (real layout, in Chromium).
+The charts' tests (`packages/charts`) render Recharts in jsdom, which has no layout. In `src/test/setup.ts`, the `ResizeObserver` and `getBoundingClientRect` stubs simulate a 600×240 container and about 7px per character for tick labels. Recharts responsive containers also report the same dimensions through `clientWidth` and `clientHeight`. The setup reports `prefers-reduced-motion: reduce` so Recharts draws the final state without animating. Tooltips on hover and keyboard focus are tested in the stories' `play` functions (real layout, in Chromium).
 
 ### Storybook tests and accessibility
 

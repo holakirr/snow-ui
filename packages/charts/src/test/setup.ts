@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
-import { afterEach, beforeAll } from 'vitest'
+import { afterEach, beforeAll, beforeEach, vi } from 'vitest'
 
 /** The size every element reports: jsdom has no layout. */
 export const TEST_SIZE = { width: 600, height: 240 }
@@ -59,6 +59,24 @@ beforeAll(() => {
         toJSON: () => ({}),
       } as DOMRect
     }
+})
+
+// Newer Recharts reads layout dimensions before observing and on each resize.
+// Keep jsdom's own measurements for everything outside the chart container.
+beforeEach(() => {
+  const dimensions = (['clientWidth', 'clientHeight'] as const).map((key) =>
+    vi.spyOn(HTMLDivElement.prototype, key, 'get').mockImplementation(function (
+      this: HTMLDivElement,
+    ) {
+      if (!this.classList.contains('recharts-responsive-container')) {
+        return Reflect.get(HTMLElement.prototype, key, this)
+      }
+      return key === 'clientWidth' ? TEST_SIZE.width : TEST_SIZE.height
+    }),
+  )
+  return () => {
+    for (const spy of dimensions) spy.mockRestore()
+  }
 })
 
 afterEach(() => {

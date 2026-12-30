@@ -63,24 +63,6 @@ const thumbLabel = (
   return messages.thumb(label, index + 1, count)
 }
 
-// Use the step and origin precision, including steps in exponential form.
-// A tolerance based on max alone could swallow a complete step near min.
-const decimals = (value: number) => {
-  const [digits, exponent = '0'] = String(value).split('e')
-  return Math.max(0, (digits.split('.')[1]?.length ?? 0) - Number(exponent))
-}
-
-// End snaps to the closest step before Radix applies the minimum spacing.
-// A blocked step must not move focus, even if max itself is off the grid.
-const endValue = (min: number, max: number, step: number) => {
-  const scale = 10 ** Math.max(decimals(min), decimals(step))
-  const snapped = min + Math.round((max - min) / step) * step
-  const rounded = Number.isFinite(snapped * scale)
-    ? Math.round(snapped * scale) / scale
-    : snapped
-  return Math.min(max, rounded)
-}
-
 /** A value's position between `min` and `max`, in percent (as Radix). */
 const percentOf = (value: number, min: number, max: number): number =>
   max > min
@@ -262,8 +244,6 @@ const Slider: FC<SliderProps> = ({
   value: valueProp,
   defaultValue,
   onValueChange,
-  onValueCommit,
-  onKeyDown,
   min = 0,
   max = 100,
   inverted = false,
@@ -304,47 +284,6 @@ const Slider: FC<SliderProps> = ({
 
   const invalid = ariaInvalid === true || ariaInvalid === 'true'
   const range = values.length > 1
-  // Radix 1.7 applies Home/End to the focused thumb. Snow UI applies
-  // them to the first/last thumb and keeps focus on a no-op.
-  const inKeyHandler = useRef<() => boolean>(() => false)
-  const handleKeyDown: NonNullable<SliderProps['onKeyDown']> = (event) => {
-    onKeyDown?.(event)
-    if (event.defaultPrevented || disabled) return
-    const { key } = event
-    if (range && (key === 'Home' || key === 'End')) {
-      const first = key === 'Home'
-      const index = first ? 0 : values.length - 1
-      event.preventDefault()
-      const { step = 1, minStepsBetweenThumbs = 0, preserveThumbOrder } = props
-      const gap = minStepsBetweenThumbs * step
-      let value = first ? min : endValue(min, max, step)
-      if (!first && preserveThumbOrder) {
-        value = Math.max(value, values[index - 1] + gap)
-      }
-      if (values[index] === value) return
-      const next = [...values]
-      next[index] = value
-      next.sort((a, b) => a - b)
-      const tolerance =
-        Number.EPSILON * 4 * Math.max(...next.map(Math.abs), gap)
-      if (
-        gap &&
-        next.some((v, i) => i > 0 && v - next[i - 1] < gap - tolerance)
-      )
-        return
-      const target = preserveThumbOrder ? index : next.indexOf(value)
-      onValueCommit?.(next)
-      event.currentTarget
-        .querySelectorAll<HTMLElement>('[role="slider"]')
-        [target]?.focus({ preventScroll: true })
-      handleValueChange(next)
-      return
-    }
-    // React sets currentTarget for each listener. A parent can reset
-    // the form during the same native keydown without committing a value.
-    const root = event.currentTarget
-    inKeyHandler.current = () => event.currentTarget === root
-  }
   // As Radix: the minimum is on the left in left-to-right text, unless
   // `inverted` (and the other way round in right-to-left text).
   const fromLeft = (direction === 'ltr') !== inverted
@@ -407,14 +346,7 @@ const Slider: FC<SliderProps> = ({
       )}
       data-invalid={invalid || undefined}
       value={values}
-      onKeyDown={handleKeyDown}
-      onValueChange={(next) => {
-        if (inKeyHandler.current()) onValueCommit?.(next)
-        handleValueChange(next)
-      }}
-      onValueCommit={(next) => {
-        if (!inKeyHandler.current()) onValueCommit?.(next)
-      }}
+      onValueChange={handleValueChange}
       min={min}
       max={max}
       inverted={inverted}

@@ -1,10 +1,10 @@
 'use client'
 
-import { ArrowLineDownIcon, ArrowLineUpDownIcon } from '@holakirr/snow-ui-icons'
+import { ArrowLineUpDownIcon } from '@holakirr/snow-ui-icons'
 import { Check } from '@phosphor-icons/react/dist/csr/Check'
 import * as SelectPrimitive from '@radix-ui/react-select'
 import { type ComponentProps, type FC, useId } from 'react'
-import { FieldChevronUp } from '../../utils/FieldIcons'
+import { FieldChevronDown, FieldChevronUp } from '../../utils/FieldIcons'
 import { twMerge } from '../../utils/tw-merge'
 import {
   popoverAnimationClasses,
@@ -134,7 +134,7 @@ const SelectScrollDownButton: FC<SelectScrollDownButtonProps> = ({
     )}
     {...props}
   >
-    <ArrowLineDownIcon size={16} />
+    <FieldChevronDown size={16} />
   </SelectPrimitive.ScrollDownButton>
 )
 SelectScrollDownButton.displayName =

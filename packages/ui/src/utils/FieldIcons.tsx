@@ -33,7 +33,27 @@ const upWeights: CustomIconWeights = /* @__PURE__ */ new Map([
   ],
 ])
 
-export const FieldChevronUp = (props: {
+type ChevronProps = {
   size: IconSizeProp
   className?: string
-}) => <IconBase {...props} weights={upWeights} />
+}
+export const FieldChevronUp = (props: ChevronProps) => (
+  <IconBase {...props} weights={upWeights} />
+)
+
+const downWeights: CustomIconWeights = /* @__PURE__ */ new Map([
+  [
+    'regular',
+    <path
+      key="ArrowLineDownRegular"
+      fillRule="evenodd"
+      clipRule="evenodd"
+      stroke="none"
+      d="M7.29289 11.3193C7.68342 10.8936 8.31658 10.8936 8.70711 11.3193L15.2929 18.5C15.6834 18.9258 16.3166 18.9258 16.7071 18.5L23.2929 11.3194C23.6834 10.8936 24.3166 10.8936 24.7071 11.3194C25.0976 11.7451 25.0976 12.4355 24.7071 12.8613L18.1213 20.042C16.9497 21.3193 15.0503 21.3194 13.8787 20.042L7.29289 12.8613C6.90237 12.4355 6.90237 11.7451 7.29289 11.3193Z"
+    />,
+  ],
+])
+
+export const FieldChevronDown = (props: ChevronProps) => (
+  <IconBase {...props} weights={downWeights} />
+)

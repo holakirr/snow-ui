@@ -14,6 +14,7 @@ import {
   FormMessage,
 } from '../../react-hook-form'
 import { expectClosed } from '../../test/animations'
+import { mountedField } from '../../test/mountedField'
 import { Button } from '../Button'
 import { Label } from '../Label'
 import { Typography } from '../Text'
@@ -76,20 +77,6 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
-
-// Registering a custom Radix anchor can remount the trigger. Keep the
-// element only if a fresh role query still finds it after the first paint.
-const mountedField = (getField: () => HTMLElement) =>
-  waitFor(async () => {
-    const field = getField()
-    await new Promise<void>((resolve) =>
-      requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-    )
-    if (!field.isConnected || getField() !== field) {
-      throw new Error('DatePicker trigger changed during mount')
-    }
-    return field
-  })
 
 export const Default: Story = {
   args: { defaultValue: new Date(2025, 0, 20) },

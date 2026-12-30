@@ -1,10 +1,6 @@
 'use client'
 
-import {
-  ArrowLineDownIcon,
-  ArrowLineLeftIcon,
-  ArrowLineRightIcon,
-} from '@holakirr/snow-ui-icons'
+import { ArrowLineLeftIcon, ArrowLineRightIcon } from '@holakirr/snow-ui-icons'
 import { differenceInCalendarDays } from 'date-fns'
 import {
   type ComponentProps,
@@ -33,7 +29,7 @@ import {
   useDayPicker,
 } from 'react-day-picker'
 import { resolveWeekStart } from '../../utils/date'
-import { FieldChevronUp } from '../../utils/FieldIcons'
+import { FieldChevronDown, FieldChevronUp } from '../../utils/FieldIcons'
 import { twMerge } from '../../utils/tw-merge'
 import { Button } from '../Button'
 import {
@@ -197,7 +193,7 @@ const CHEVRONS = {
   left: ArrowLineLeftIcon,
   right: ArrowLineRightIcon,
   up: FieldChevronUp,
-  down: ArrowLineDownIcon,
+  down: FieldChevronDown,
 }
 
 /** The dropdown caption's chevron (react-day-picker's `Chevron`). */

@@ -1,8 +1,8 @@
 'use client'
 
-import { ArrowLineDownIcon } from '@holakirr/snow-ui-icons'
 import * as SelectPrimitive from '@radix-ui/react-select'
 import type { ComponentProps, FC } from 'react'
+import { FieldChevronDown } from '../../utils/FieldIcons'
 import { twMerge } from '../../utils/tw-merge'
 import { SelectContent, SelectItem } from '../Input/Select'
 import { useMessages } from '../SnowUIProvider'
@@ -90,7 +90,7 @@ const TablePageSize: FC<TablePageSizeProps> = ({
         <SelectPrimitive.Icon asChild>
           {/* Black/40% in the kit (2.85:1): `text-secondary`, 3:1 or more
               for the icon that marks the menu (WCAG 1.4.11). */}
-          <ArrowLineDownIcon
+          <FieldChevronDown
             size={16}
             className="shrink-0 fill-text-secondary group-disabled:fill-black-20"
           />

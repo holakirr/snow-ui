@@ -81,7 +81,7 @@ export default defineConfig({
       type: 'registry:lib',
       title: 'Field icons',
       description:
-        'The clear button and up arrow used by form fields, calendars and tables.',
+        'The clear button and chevrons used by form fields, calendars and tables.',
       files: ['utils/FieldIcons.tsx'],
       import: 'utils/FieldIcons',
     },

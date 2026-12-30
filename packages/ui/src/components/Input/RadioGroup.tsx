@@ -1,20 +1,59 @@
 'use client'
 
 import * as RadioGroupPrimitive from '@radix-ui/react-radio-group'
-import type { ComponentProps, FC } from 'react'
+import { Slot } from '@radix-ui/react-slot'
+import { type ComponentProps, createContext, type FC, useContext } from 'react'
 import { twMerge } from '../../utils/tw-merge'
 
 type RadioGroupProps = ComponentProps<typeof RadioGroupPrimitive.Root>
 
+const Orientation = createContext<RadioGroupProps['orientation']>(undefined)
+
 const RadioGroup: FC<RadioGroupProps> = ({ className, ...props }) => (
-  <RadioGroupPrimitive.Root
-    className={twMerge('group/radio-group grid gap-2', className)}
-    {...props}
-  />
+  <Orientation.Provider value={props.orientation}>
+    <RadioGroupPrimitive.Root
+      className={twMerge('group/radio-group grid gap-2', className)}
+      {...props}
+    />
+  </Orientation.Provider>
 )
 RadioGroup.displayName = RadioGroupPrimitive.Root.displayName
 
 type RadioGroupItemProps = ComponentProps<typeof RadioGroupPrimitive.Item>
+
+// Radix 1.5.6 moves focus along both axes even when orientation is set.
+// Filter only its handler. Cancelling the event here would also prevent
+// the browser from scrolling on the other axis.
+const RadioButton = ({
+  asChild,
+  handleKey,
+  onKeyDown,
+  ...props
+}: ComponentProps<'button'> & {
+  asChild?: boolean
+  handleKey?: RadioGroupItemProps['onKeyDown']
+}) => {
+  const orientation = useContext(Orientation)
+  const Button = asChild ? Slot : 'button'
+  return (
+    <Button
+      {...props}
+      onKeyDown={(event) => {
+        handleKey?.(event)
+        const { key } = event
+        if (
+          event.defaultPrevented ||
+          (orientation === 'horizontal' &&
+            (key === 'ArrowUp' || key === 'ArrowDown')) ||
+          (orientation === 'vertical' &&
+            (key === 'ArrowLeft' || key === 'ArrowRight'))
+        )
+          return
+        onKeyDown?.(event)
+      }}
+    />
+  )
+}
 
 /**
  * Figma "Radio" (Select True / False × State Default / Hover): a 28px circle
@@ -22,8 +61,14 @@ type RadioGroupItemProps = ComponentProps<typeof RadioGroupPrimitive.Item>
  * ring on hover; the `control-border*` tokens, WCAG AA with more contrast). Selected, a 14px Primary dot with the Figma inner shadow
  * sits in the middle (Primary under White/40% on hover).
  */
-const RadioGroupItem: FC<RadioGroupItemProps> = ({ className, ...props }) => (
+const RadioGroupItem: FC<RadioGroupItemProps> = ({
+  className,
+  asChild,
+  onKeyDown,
+  ...props
+}) => (
   <RadioGroupPrimitive.Item
+    asChild
     className={twMerge(
       'peer group m-0.5 aspect-square size-7 shrink-0 cursor-pointer rounded-full bg-background-3 text-black inset-ring-2 inset-ring-control-border transition-all',
       'enabled:hover:inset-ring-control-border-strong',
@@ -39,9 +84,11 @@ const RadioGroupItem: FC<RadioGroupItemProps> = ({ className, ...props }) => (
     )}
     {...props}
   >
-    <RadioGroupPrimitive.Indicator className="flex size-full items-center justify-center">
-      <span className="size-3.5 rounded-full bg-primary inset-shadow-inner transition-colors group-enabled:group-hover:bg-primary-hover-strong group-disabled:bg-black-20 group-disabled:inset-shadow-none" />
-    </RadioGroupPrimitive.Indicator>
+    <RadioButton asChild={asChild} handleKey={onKeyDown}>
+      <RadioGroupPrimitive.Indicator className="flex size-full items-center justify-center">
+        <span className="size-3.5 rounded-full bg-primary inset-shadow-inner transition-colors group-enabled:group-hover:bg-primary-hover-strong group-disabled:bg-black-20 group-disabled:inset-shadow-none" />
+      </RadioGroupPrimitive.Indicator>
+    </RadioButton>
   </RadioGroupPrimitive.Item>
 )
 RadioGroupItem.displayName = RadioGroupPrimitive.Item.displayName

@@ -2,13 +2,8 @@
 
 import { DirectionProvider, useDirection } from '@radix-ui/react-direction'
 import type { Locale } from 'date-fns'
-import {
-  createContext,
-  type ReactNode,
-  useContext,
-  useMemo,
-  useState,
-} from 'react'
+import { type ReactNode, useMemo, useState } from 'react'
+import { SnowUIContext, useOptionalSnowUI } from './context'
 import {
   defaultMessages,
   type Messages,
@@ -109,9 +104,7 @@ export type SnowUIContextValue = {
   contrast?: SnowUIContrast
 }
 
-const SnowUIContext = createContext<SnowUIContextValue>({
-  messages: defaultMessages,
-})
+const fallback: SnowUIContextValue = { messages: defaultMessages }
 
 /**
  * Localizes the components and sets their text direction. Optional: without
@@ -147,7 +140,7 @@ export const SnowUIProvider = ({
   weekStartsOn,
   children,
 }: SnowUIProviderProps) => {
-  const parent = useContext(SnowUIContext)
+  const parent = useOptionalSnowUI() ?? fallback
   // Keeps an outer Radix `DirectionProvider` when no `dir` is set here.
   const radixDir = useDirection()
 
@@ -184,11 +177,12 @@ SnowUIProvider.displayName = 'SnowUIProvider'
  * together with the library's.
  */
 export const useMessages = (): Required<Messages> =>
-  useContext(SnowUIContext).messages
+  (useOptionalSnowUI() ?? fallback).messages
 
 /**
  * Everything the nearest `SnowUIProvider` sets: `messages`, `locale`, `dir`,
  * `theme`, `contrast` and `weekStartsOn` (`undefined` when no provider sets
  * them).
  */
-export const useSnowUI = (): SnowUIContextValue => useContext(SnowUIContext)
+export const useSnowUI = (): SnowUIContextValue =>
+  useOptionalSnowUI() ?? fallback

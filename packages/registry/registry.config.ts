@@ -77,6 +77,16 @@ export default defineConfig({
     },
     {
       kind: 'group',
+      name: 'snow-field-icons',
+      type: 'registry:lib',
+      title: 'Field icons',
+      description:
+        'The clear button and up arrow used by form fields, calendars and tables.',
+      files: ['utils/FieldIcons.tsx'],
+      import: 'utils/FieldIcons',
+    },
+    {
+      kind: 'group',
       name: 'snow-core',
       type: 'registry:lib',
       title: 'SnowUI core',

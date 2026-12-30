@@ -1,6 +1,6 @@
 'use client'
 
-import { SearchIcon, XCircleIcon } from '@holakirr/snow-ui-icons'
+import { SearchIcon } from '@holakirr/snow-ui-icons'
 import { cva } from 'class-variance-authority'
 import {
   type ChangeEvent,
@@ -12,6 +12,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { ClearIcon } from '../../utils/FieldIcons'
 import { isComposingKey } from '../../utils/keyboard'
 import { setNativeValue } from '../../utils/native-value'
 import { twMerge } from '../../utils/tw-merge'
@@ -245,7 +246,7 @@ const Search: FC<SearchProps> = ({
           // keeps its contrast (2.4.7, 1.4.11).
           className="relative flex shrink-0 cursor-pointer items-center justify-center rounded-full text-black opacity-60 transition-opacity hit-area hover:opacity-80 focus-ring focus-visible:opacity-100"
         >
-          <XCircleIcon weight="fill" size={clearIconSizes[size]} />
+          <ClearIcon size={clearIconSizes[size]} />
         </button>
       ) : (
         shortcut &&

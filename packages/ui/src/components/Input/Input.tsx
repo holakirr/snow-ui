@@ -1,6 +1,5 @@
 'use client'
 
-import { XCircleIcon } from '@holakirr/snow-ui-icons'
 import { useComposedRefs } from '@radix-ui/react-compose-refs'
 import {
   type ChangeEvent,
@@ -15,6 +14,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { ClearIcon } from '../../utils/FieldIcons'
 import { useFormReset } from '../../utils/form-field'
 import { setNativeValue } from '../../utils/native-value'
 import { twMerge } from '../../utils/tw-merge'
@@ -373,7 +373,7 @@ const Input: FC<InputProps> = ({
           className={clearButtonClasses}
           data-slot="input-clear"
         >
-          <XCircleIcon weight="fill" size={16} />
+          <ClearIcon size={16} />
         </button>
       )}
       <span

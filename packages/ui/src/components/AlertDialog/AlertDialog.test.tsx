@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { SnowUIProvider } from '../SnowUIProvider'
+import { defaultMessages, SnowUIProvider } from '../SnowUIProvider'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -60,6 +60,24 @@ describe('AlertDialog', () => {
       'text-14',
       'text-secondary',
     )
+  })
+
+  it('keeps overrides on a derived dictionary local', () => {
+    const localized = Object.create(defaultMessages)
+    localized.alertDialog = { cancel: 'Dismiss' }
+    expect(Object.hasOwn(localized, 'alertDialog')).toBe(true)
+    expect(defaultMessages.alertDialog.cancel).toBe('Cancel')
+  })
+
+  it('reads a replaced default namespace without a provider', () => {
+    const original = defaultMessages.alertDialog
+    try {
+      defaultMessages.alertDialog = { cancel: 'Dismiss' }
+      renderOpen()
+      expect(screen.getByRole('button', { name: 'Dismiss' })).toHaveFocus()
+    } finally {
+      defaultMessages.alertDialog = original
+    }
   })
 
   it('focuses Cancel when it opens', () => {

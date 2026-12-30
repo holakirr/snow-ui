@@ -72,27 +72,13 @@ const decimals = (value: number) => {
 
 // End snaps to the closest step before Radix applies the minimum spacing.
 // A blocked step must not move focus, even if max itself is off the grid.
-const atEnd = (
-  values: number[],
-  min: number,
-  max: number,
-  { step = 1, minStepsBetweenThumbs = 0, preserveThumbOrder }: SliderProps,
-) => {
-  const last = values[values.length - 1]
-  const previous = values[values.length - 2]
+const endValue = (min: number, max: number, step: number) => {
   const scale = 10 ** Math.max(decimals(min), decimals(step))
   const snapped = min + Math.round((max - min) / step) * step
   const rounded = Number.isFinite(snapped * scale)
     ? Math.round(snapped * scale) / scale
     : snapped
-  const end = Math.min(max, rounded)
-  const gap = minStepsBetweenThumbs * step
-  const tolerance =
-    Number.EPSILON * 4 * Math.max(Math.abs(previous), Math.abs(end), gap)
-  if (end - previous < gap - tolerance) {
-    return !preserveThumbOrder || Math.abs(last - previous - gap) <= tolerance
-  }
-  return last === end
+  return Math.min(max, rounded)
 }
 
 /** A value's position between `min` and `max`, in percent (as Radix). */
@@ -320,7 +306,7 @@ const Slider: FC<SliderProps> = ({
   const range = values.length > 1
   // Radix 1.7 applies Home/End to the focused thumb. Snow UI applies
   // them to the first/last thumb and keeps focus on a no-op.
-  const keyboardEvent = useRef<KeyboardEvent | null>(null)
+  const inKeyHandler = useRef<() => boolean>(() => false)
   const handleKeyDown: NonNullable<SliderProps['onKeyDown']> = (event) => {
     onKeyDown?.(event)
     if (event.defaultPrevented || disabled) return
@@ -328,17 +314,36 @@ const Slider: FC<SliderProps> = ({
     if (range && (key === 'Home' || key === 'End')) {
       const first = key === 'Home'
       const index = first ? 0 : values.length - 1
-      if (first ? values[0] === min : atEnd(values, min, max, props)) {
-        event.preventDefault()
-        return
+      event.preventDefault()
+      const { step = 1, minStepsBetweenThumbs = 0, preserveThumbOrder } = props
+      const gap = minStepsBetweenThumbs * step
+      let value = first ? min : endValue(min, max, step)
+      if (!first && preserveThumbOrder) {
+        value = Math.max(value, values[index - 1] + gap)
       }
+      if (values[index] === value) return
+      const next = [...values]
+      next[index] = value
+      next.sort((a, b) => a - b)
+      const tolerance =
+        Number.EPSILON * 4 * Math.max(...next.map(Math.abs), gap)
+      if (
+        gap &&
+        next.some((v, i) => i > 0 && v - next[i - 1] < gap - tolerance)
+      )
+        return
+      const target = preserveThumbOrder ? index : next.indexOf(value)
+      onValueCommit?.(next)
       event.currentTarget
         .querySelectorAll<HTMLElement>('[role="slider"]')
-        [index]?.focus({ preventScroll: true })
+        [target]?.focus({ preventScroll: true })
+      handleValueChange(next)
+      return
     }
-    // Radix invokes both callbacks synchronously during keyboard input.
-    // Keep Snow UI's commit-before-change order for these events only.
-    keyboardEvent.current = event.nativeEvent
+    // React sets currentTarget for each listener. A parent can reset
+    // the form during the same native keydown without committing a value.
+    const root = event.currentTarget
+    inKeyHandler.current = () => event.currentTarget === root
   }
   // As Radix: the minimum is on the left in left-to-right text, unless
   // `inverted` (and the other way round in right-to-left text).
@@ -404,11 +409,11 @@ const Slider: FC<SliderProps> = ({
       value={values}
       onKeyDown={handleKeyDown}
       onValueChange={(next) => {
-        if (keyboardEvent.current?.eventPhase) onValueCommit?.(next)
+        if (inKeyHandler.current()) onValueCommit?.(next)
         handleValueChange(next)
       }}
       onValueCommit={(next) => {
-        if (!keyboardEvent.current?.eventPhase) onValueCommit?.(next)
+        if (!inKeyHandler.current()) onValueCommit?.(next)
       }}
       min={min}
       max={max}

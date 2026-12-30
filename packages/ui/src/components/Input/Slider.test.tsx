@@ -473,6 +473,41 @@ describe('Slider range keyboard controls', () => {
     expect(callback).toHaveBeenCalledExactlyOnceWith([0, 80])
   })
 
+  it('commits before moving focus and then reports the new value', () => {
+    const order: string[] = []
+    render(
+      <Slider
+        defaultValue={[20, 80]}
+        onFocus={() => order.push('focus')}
+        onValueCommit={() => order.push('commit')}
+        onValueChange={() => order.push('change')}
+      />,
+    )
+    const [, last] = screen.getAllByRole('slider')
+    last.focus()
+    order.length = 0
+    fireEvent.keyDown(last, { key: 'Home' })
+    expect(order).toEqual(['commit', 'focus', 'change'])
+  })
+  it('does not commit when a parent resets the form during keydown', () => {
+    const commit = vi.fn()
+    render(
+      <form
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') event.currentTarget.reset()
+        }}
+      >
+        <Slider defaultValue={[20]} onValueCommit={commit} />
+      </form>,
+    )
+    const thumb = screen.getByRole('slider')
+    thumb.focus()
+    fireEvent.keyDown(thumb, { key: 'ArrowRight' })
+    expect(thumb).toHaveAttribute('aria-valuenow', '21')
+    fireEvent.keyDown(thumb, { key: 'Escape' })
+    expect(thumb).toHaveAttribute('aria-valuenow', '20')
+    expect(commit).toHaveBeenCalledExactlyOnceWith([21])
+  })
   it('lets a consumer cancel range keys before moving focus or updating values', () => {
     const callback = vi.fn()
     const cancel = vi.fn((event: React.KeyboardEvent) => event.preventDefault())

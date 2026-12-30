@@ -19,6 +19,8 @@ The DOM structure, the internal class names and anything not exported from an en
 | **minor** | New components, props, exports, tokens or options; deprecations.                                                                                                                                                                                       |
 | **patch** | Bug fixes, and internal or build changes that users don't need to act on.                                                                                                                                                                              |
 
+**Dependency updates** follow the same rules, including when a component inherits types from a dependency. A compatible update with verified unchanged public types and no other public API changes is a patch. A compatible API extension is a minor release. An incompatible change requires a major release. See [how to verify compatibility](CONTRIBUTING.md#changesets).
+
 **0.x packages** (the charts): while a package is below 1.0.0, a breaking change bumps the minor (0.1 → 0.2) and anything else the patch, as SemVer allows for 0.x. The charts reach 1.0.0 when their API has settled.
 
 ## Release channels

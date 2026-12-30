@@ -1,7 +1,6 @@
 import { Slot } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
 import type { ElementType, JSX, ReactNode, Ref } from 'react'
-import { SIZES, TEXT_SIZES } from '../../constants'
 import type {
   ButtonVariant,
   PolymorphicProps,
@@ -13,7 +12,7 @@ import { warnAsDeprecated, warnDeprecated } from '../../utils/deprecation'
 import { slotted } from '../../utils/slot'
 import { twMerge } from '../../utils/tw-merge'
 import type { RingSize } from '../Spinner/ring'
-import { Typography } from '../Text'
+import { baseTextClasses, textSizeClasses } from '../Text/textClasses'
 import { ButtonSpinner } from './ButtonSpinner'
 
 const defaultTag = 'button'
@@ -157,9 +156,9 @@ const buttonVariants = cva(
 
 /** Label text style per size (Figma: 12/16, 14/20, 16/24). */
 const buttonTextSizes: { [K in Size]: TextSize } = {
-  sm: TEXT_SIZES[12],
-  md: TEXT_SIZES[14],
-  lg: TEXT_SIZES[16],
+  sm: 12,
+  md: 14,
+  lg: 16,
 }
 
 /*
@@ -278,7 +277,7 @@ const Button = <C extends ElementType = typeof defaultTag>({
   const start = startContent ?? leftContent
   const end = endContent ?? rightContent
   const Component = as ?? defaultTag
-  const buttonSize = size ?? SIZES.sm
+  const buttonSize = size ?? 'sm'
   // `children` may be screen-reader-only text, so they don't count here.
   const isIconOnly = !!start && !end && !label
   // An icon at either end (or both) without a label or a name.
@@ -312,12 +311,15 @@ const Button = <C extends ElementType = typeof defaultTag>({
     <>
       {start}
       {label && (
-        <Typography
-          className="text-center text-inherit group-hover:px-1 group-disabled:px-0"
-          size={textSize ?? buttonTextSizes[buttonSize]}
+        <span
+          className={twMerge(
+            baseTextClasses,
+            textSizeClasses[textSize ?? buttonTextSizes[buttonSize]],
+            'text-center text-inherit group-hover:px-1 group-disabled:px-0',
+          )}
         >
           {label}
-        </Typography>
+        </span>
       )}
       {loading ? wrapText(content) : content}
       {end}

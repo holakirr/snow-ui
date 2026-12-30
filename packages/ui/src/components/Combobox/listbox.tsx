@@ -1,10 +1,6 @@
 'use client'
 
-import {
-  AddIcon,
-  ArrowLineUpDownIcon,
-  XCircleIcon,
-} from '@holakirr/snow-ui-icons'
+import { AddIcon, ArrowLineUpDownIcon } from '@holakirr/snow-ui-icons'
 import { Check } from '@phosphor-icons/react/dist/csr/Check'
 import * as PopoverPrimitive from '@radix-ui/react-popover'
 import {
@@ -22,6 +18,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { ClearIcon } from '../../utils/FieldIcons'
 import { twMerge } from '../../utils/tw-merge'
 import {
   popoverItemClasses,
@@ -600,7 +597,7 @@ export const ComboboxAdornments = ({
         // Keyboard focus: the `focus-ring` outline, at full opacity.
         className="relative flex shrink-0 cursor-pointer items-center justify-center rounded-full text-black opacity-60 transition-opacity hit-area hover:opacity-80 focus-ring focus-visible:opacity-100"
       >
-        <XCircleIcon weight="fill" size={16} />
+        <ClearIcon size={16} />
       </button>
     )}
     <ArrowLineUpDownIcon

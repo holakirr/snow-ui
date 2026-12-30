@@ -1,3 +1,5 @@
+import { alertDefaults } from './alertDialogDefaults'
+
 /**
  * Every user-facing string the components render on their own: accessible
  * names, screen-reader-only text, placeholders and empty states. Grouped by
@@ -342,18 +344,7 @@ export const sliderValueText = (
 ): string =>
   `${Math.round(max > min ? ((Math.min(max, Math.max(min, value)) - min) / (max - min)) * 100 : 0)}%`
 
-/** The English messages, used where no `SnowUIProvider` sets others. */
-export const defaultMessages: Required<Messages> = {
-  alert: {
-    dismiss: 'Dismiss',
-    info: 'Information',
-    success: 'Success',
-    warning: 'Warning',
-    error: 'Error',
-  },
-  alertDialog: {
-    cancel: 'Cancel',
-  },
+const otherMessages: Omit<Required<Messages>, keyof typeof alertDefaults> = {
   avatarGroup: {
     more: (count) => `${count} more`,
   },
@@ -506,6 +497,12 @@ export const defaultMessages: Required<Messages> = {
     region: 'Notifications ({hotkey})',
   },
 }
+
+/** The English messages, used where no `SnowUIProvider` sets others. */
+export const defaultMessages: Required<Messages> = Object.assign(
+  alertDefaults,
+  otherMessages,
+)
 
 /**
  * `overrides` over `base`, namespace by namespace. A message set to

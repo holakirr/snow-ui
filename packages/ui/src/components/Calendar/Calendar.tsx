@@ -4,7 +4,6 @@ import {
   ArrowLineDownIcon,
   ArrowLineLeftIcon,
   ArrowLineRightIcon,
-  ArrowLineUpIcon,
 } from '@holakirr/snow-ui-icons'
 import { differenceInCalendarDays } from 'date-fns'
 import {
@@ -34,6 +33,7 @@ import {
   useDayPicker,
 } from 'react-day-picker'
 import { resolveWeekStart } from '../../utils/date'
+import { FieldChevronUp } from '../../utils/FieldIcons'
 import { twMerge } from '../../utils/tw-merge'
 import { Button } from '../Button'
 import {
@@ -196,7 +196,7 @@ const getSelectedMonth = (value: unknown): number => {
 const CHEVRONS = {
   left: ArrowLineLeftIcon,
   right: ArrowLineRightIcon,
-  up: ArrowLineUpIcon,
+  up: FieldChevronUp,
   down: ArrowLineDownIcon,
 }
 

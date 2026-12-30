@@ -1,10 +1,7 @@
-import {
-  ArrowLineDownIcon,
-  ArrowLineUpDownIcon,
-  ArrowLineUpIcon,
-} from '@holakirr/snow-ui-icons'
+import { ArrowLineDownIcon, ArrowLineUpDownIcon } from '@holakirr/snow-ui-icons'
 import type { ComponentProps, FC, MouseEventHandler } from 'react'
 import { ROLES } from '../../constants'
+import { FieldChevronUp } from '../../utils/FieldIcons'
 import { twMerge } from '../../utils/tw-merge'
 import { FilterMark } from './filter-mark'
 
@@ -113,7 +110,7 @@ type TableHeadProps = ComponentProps<'th'> & {
 }
 
 const SORT_ICONS = {
-  asc: ArrowLineUpIcon,
+  asc: FieldChevronUp,
   desc: ArrowLineDownIcon,
   none: ArrowLineUpDownIcon,
 }

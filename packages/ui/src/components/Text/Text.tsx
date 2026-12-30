@@ -5,22 +5,14 @@ import type { PolymorphicProps, TextSize } from '../../types'
 import { warnAsDeprecated } from '../../utils/deprecation'
 import { slotted } from '../../utils/slot'
 import { twMerge } from '../../utils/tw-merge'
+import { baseTextClasses, textSizeClasses } from './textClasses'
 
 const defaultTag = 'span'
 
-const textStyles = cva(['font-sans font-normal transition-all'], {
+const textStyles = cva([baseTextClasses], {
   variants: {
     // Figma text styles: size / line height (see `--text-*` in index.css).
-    size: {
-      64: 'text-64',
-      48: 'text-48',
-      32: 'text-32',
-      24: 'text-24',
-      18: 'text-18',
-      16: 'text-16',
-      14: 'text-14',
-      12: 'text-12',
-    },
+    size: textSizeClasses,
     semibold: {
       true: 'font-semibold',
     },

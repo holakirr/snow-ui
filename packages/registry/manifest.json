@@ -48,7 +48,10 @@
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "AlertDialog",
-      "files": ["components/AlertDialog/AlertDialog.tsx"],
+      "files": [
+        "components/AlertDialog/AlertDialog.tsx",
+        "components/AlertDialog/AlertDialogExtras.tsx"
+      ],
       "dependencies": ["@radix-ui/react-alert-dialog"],
       "registryDependencies": [
         "button",
@@ -174,6 +177,7 @@
         "button",
         "snow-core",
         "snow-date",
+        "snow-field-icons",
         "snow-ui-provider"
       ],
       "import": "components/Calendar/Calendar",
@@ -222,6 +226,7 @@
       "registryDependencies": [
         "popover",
         "snow-core",
+        "snow-field-icons",
         "snow-ui-provider",
         "spinner"
       ],
@@ -247,6 +252,7 @@
       "registryDependencies": [
         "popover",
         "snow-core",
+        "snow-field-icons",
         "snow-ui-provider",
         "spinner",
         "tag"
@@ -354,6 +360,7 @@
         "calendar",
         "popover",
         "snow-core",
+        "snow-field-icons",
         "snow-ui-provider"
       ],
       "import": "components/DatePicker/DatePicker",
@@ -386,6 +393,7 @@
         "calendar",
         "popover",
         "snow-core",
+        "snow-field-icons",
         "snow-ui-provider"
       ],
       "import": "components/DatePicker/DateRangePicker",
@@ -397,7 +405,11 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "files": ["components/Dialog/Dialog.tsx", "components/Dialog/styles.ts"],
+      "files": [
+        "components/Dialog/Dialog.tsx",
+        "components/Dialog/DialogHeader.tsx",
+        "components/Dialog/styles.ts"
+      ],
       "dependencies": ["@holakirr/snow-ui-icons", "@radix-ui/react-dialog"],
       "registryDependencies": [
         "button",
@@ -573,13 +585,11 @@
         "components/Input/fieldIcons.tsx",
         "components/Input/inputClasses.ts"
       ],
-      "dependencies": [
-        "@holakirr/snow-ui-icons",
-        "@radix-ui/react-compose-refs"
-      ],
+      "dependencies": ["@radix-ui/react-compose-refs"],
       "registryDependencies": [
         "label",
         "snow-core",
+        "snow-field-icons",
         "snow-ui-provider",
         "spinner"
       ],
@@ -635,7 +645,12 @@
         "@phosphor-icons/react",
         "@radix-ui/react-select"
       ],
-      "registryDependencies": ["popover", "snow-core", "snow-ui-provider"],
+      "registryDependencies": [
+        "popover",
+        "snow-core",
+        "snow-field-icons",
+        "snow-ui-provider"
+      ],
       "import": "components/Input/Select",
       "exports": [
         "Select",
@@ -909,6 +924,7 @@
       "registryDependencies": [
         "kbd",
         "snow-core",
+        "snow-field-icons",
         "snow-ui-provider",
         "spinner"
       ],
@@ -1062,6 +1078,8 @@
       "title": "SnowUIProvider",
       "files": [
         "components/SnowUIProvider/SnowUIProvider.tsx",
+        "components/SnowUIProvider/alertDialogDefaults.ts",
+        "components/SnowUIProvider/context.ts",
         "components/SnowUIProvider/messages.ts"
       ],
       "license": true,
@@ -1128,7 +1146,11 @@
         "components/Table/filter-mark.tsx"
       ],
       "dependencies": ["@holakirr/snow-ui-icons", "@phosphor-icons/react"],
-      "registryDependencies": ["snow-core", "snow-ui-provider"],
+      "registryDependencies": [
+        "snow-core",
+        "snow-field-icons",
+        "snow-ui-provider"
+      ],
       "import": "components/Table/Table",
       "exports": [
         "Table",
@@ -1270,7 +1292,7 @@
       "name": "text",
       "type": "registry:ui",
       "title": "Text",
-      "files": ["components/Text/Text.tsx"],
+      "files": ["components/Text/Text.tsx", "components/Text/textClasses.ts"],
       "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
       "registryDependencies": ["snow-core"],
       "import": "components/Text/Text",
@@ -1458,6 +1480,18 @@
       "registryDependencies": ["snow-core"],
       "import": "utils/slot-host",
       "exports": ["SlotHost"]
+    },
+    {
+      "name": "snow-field-icons",
+      "type": "registry:lib",
+      "title": "Field icons",
+      "description": "The clear button and up arrow used by form fields, calendars and tables.",
+      "files": ["utils/FieldIcons.tsx"],
+      "license": true,
+      "dependencies": ["@holakirr/snow-ui-icons"],
+      "registryDependencies": [],
+      "import": "utils/FieldIcons",
+      "exports": ["ClearIcon", "FieldChevronUp"]
     },
     {
       "name": "snow-core",
@@ -1657,6 +1691,7 @@
         "react-hook-form",
         "snow-date",
         "snow-slot-host",
+        "snow-field-icons",
         "snow-core"
       ]
     },

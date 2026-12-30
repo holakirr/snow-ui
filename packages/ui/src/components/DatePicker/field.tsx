@@ -1,6 +1,5 @@
 'use client'
 
-import { XCircleIcon } from '@holakirr/snow-ui-icons'
 import { CalendarBlank } from '@phosphor-icons/react/dist/csr/CalendarBlank'
 import { useComposedRefs } from '@radix-ui/react-compose-refs'
 import * as PopoverPrimitive from '@radix-ui/react-popover'
@@ -16,6 +15,7 @@ import {
   useState,
 } from 'react'
 import type { Matcher } from 'react-day-picker'
+import { ClearIcon } from '../../utils/FieldIcons'
 import { RequiredProxy, useFormReset } from '../../utils/form-field'
 import { twMerge } from '../../utils/tw-merge'
 import type { CalendarProps } from '../Calendar'
@@ -475,7 +475,7 @@ export const DatePickerField = ({
                 title && valueRowClassName,
               )}
             >
-              <XCircleIcon weight="fill" size={16} />
+              <ClearIcon size={16} />
             </button>
           )}
           <CalendarBlank

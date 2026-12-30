@@ -385,3 +385,70 @@ describe('Slider', () => {
     warn.mockRestore()
   })
 })
+
+describe('Slider range keyboard controls', () => {
+  it.each([true, false])(
+    'uses the outer thumbs and commits before change with preserveThumbOrder=%s',
+    (preserveThumbOrder) => {
+      const events: [string, ...number[]][] = []
+      render(
+        <Slider
+          defaultValue={[20, 80]}
+          preserveThumbOrder={preserveThumbOrder}
+          minStepsBetweenThumbs={10}
+          onValueChange={(v) => events.push(['change', ...v])}
+          onValueCommit={(v) => events.push(['commit', ...v])}
+        />,
+      )
+      const [first, last] = screen.getAllByRole('slider')
+      last.focus()
+      fireEvent.keyDown(last, { key: 'Home' })
+      expect(first).toHaveFocus()
+      fireEvent.keyDown(first, { key: 'End' })
+      expect(last).toHaveFocus()
+      expect(events).toEqual([
+        ['commit', 0, 80],
+        ['change', 0, 80],
+        ['commit', 0, 100],
+        ['change', 0, 100],
+      ])
+    },
+  )
+  it.each([
+    [1, 0, 100],
+    [7, 21, 98],
+  ])('keeps focus when End cannot advance by step %i', (step, low, high) => {
+    const callback = vi.fn()
+    render(
+      <Slider
+        defaultValue={[low, high]}
+        step={step}
+        onValueChange={callback}
+        onValueCommit={callback}
+      />,
+    )
+    const [first] = screen.getAllByRole('slider')
+    first.focus()
+    fireEvent.keyDown(first, { key: 'End' })
+    expect(first).toHaveFocus()
+    expect(callback).not.toHaveBeenCalled()
+  })
+  it('lets a consumer cancel range keys before moving focus or updating values', () => {
+    const callback = vi.fn()
+    const cancel = vi.fn((event: React.KeyboardEvent) => event.preventDefault())
+    render(
+      <Slider
+        defaultValue={[20, 80]}
+        onKeyDown={cancel}
+        onValueChange={callback}
+        onValueCommit={callback}
+      />,
+    )
+    const [first] = screen.getAllByRole('slider')
+    first.focus()
+    fireEvent.keyDown(first, { key: 'End' })
+    expect(cancel).toHaveBeenCalledOnce()
+    expect(first).toHaveFocus()
+    expect(callback).not.toHaveBeenCalled()
+  })
+})

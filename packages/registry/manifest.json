@@ -1206,8 +1206,13 @@
       "type": "registry:ui",
       "title": "TablePageSize",
       "files": ["components/Table/TablePageSize.tsx"],
-      "dependencies": ["@holakirr/snow-ui-icons", "@radix-ui/react-select"],
-      "registryDependencies": ["select", "snow-core", "snow-ui-provider"],
+      "dependencies": ["@radix-ui/react-select"],
+      "registryDependencies": [
+        "select",
+        "snow-core",
+        "snow-field-icons",
+        "snow-ui-provider"
+      ],
       "import": "components/Table/TablePageSize",
       "exports": ["TablePageSize"],
       "types": ["TablePageSizeProps"],
@@ -1485,13 +1490,13 @@
       "name": "snow-field-icons",
       "type": "registry:lib",
       "title": "Field icons",
-      "description": "The clear button and up arrow used by form fields, calendars and tables.",
+      "description": "The clear button and chevrons used by form fields, calendars and tables.",
       "files": ["utils/FieldIcons.tsx"],
       "license": true,
       "dependencies": ["@holakirr/snow-ui-icons"],
       "registryDependencies": [],
       "import": "utils/FieldIcons",
-      "exports": ["ClearIcon", "FieldChevronUp"]
+      "exports": ["ClearIcon", "FieldChevronDown", "FieldChevronUp"]
     },
     {
       "name": "snow-core",

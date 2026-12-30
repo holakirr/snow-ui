@@ -244,6 +244,8 @@ const Slider: FC<SliderProps> = ({
   value: valueProp,
   defaultValue,
   onValueChange,
+  onValueCommit,
+  onKeyDown,
   min = 0,
   max = 100,
   inverted = false,
@@ -284,6 +286,33 @@ const Slider: FC<SliderProps> = ({
 
   const invalid = ariaInvalid === true || ariaInvalid === 'true'
   const range = values.length > 1
+  // Radix 1.7 applies Home/End to the focused thumb. Snow UI applies
+  // them to the first/last thumb and keeps focus on a no-op.
+  const keyboardEvent = useRef<KeyboardEvent | null>(null)
+  const handleKeyDown: NonNullable<SliderProps['onKeyDown']> = (event) => {
+    onKeyDown?.(event)
+    if (event.defaultPrevented || disabled) return
+    const { key } = event
+    if (range && (key === 'Home' || key === 'End')) {
+      const first = key === 'Home'
+      const index = first ? 0 : values.length - 1
+      // An upper bound between steps can snap to the step just below it.
+      const step = props.step ?? 1
+      const end = Math.min(max, min + Math.round((max - min) / step) * step)
+      const rounding =
+        Number.EPSILON * Math.max(Math.abs(min), Math.abs(max)) * 2
+      if (Math.abs(values[index] - (first ? min : end)) <= rounding) {
+        event.preventDefault()
+        return
+      }
+      event.currentTarget
+        .querySelectorAll<HTMLElement>('[role="slider"]')
+        [index]?.focus({ preventScroll: true })
+    }
+    // Radix invokes both callbacks synchronously during keyboard input.
+    // Keep Snow UI's commit-before-change order for these events only.
+    keyboardEvent.current = event.nativeEvent
+  }
   // As Radix: the minimum is on the left in left-to-right text, unless
   // `inverted` (and the other way round in right-to-left text).
   const fromLeft = (direction === 'ltr') !== inverted
@@ -346,7 +375,14 @@ const Slider: FC<SliderProps> = ({
       )}
       data-invalid={invalid || undefined}
       value={values}
-      onValueChange={handleValueChange}
+      onKeyDown={handleKeyDown}
+      onValueChange={(next) => {
+        if (keyboardEvent.current?.eventPhase) onValueCommit?.(next)
+        handleValueChange(next)
+      }}
+      onValueCommit={(next) => {
+        if (!keyboardEvent.current?.eventPhase) onValueCommit?.(next)
+      }}
       min={min}
       max={max}
       inverted={inverted}

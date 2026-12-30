@@ -160,9 +160,11 @@ export const ManyValues: Story = {
   args: {
     defaultValue: ['react', 'typescript', 'tailwind', 'figma', 'node', 'rust'],
   },
-  play: async ({ canvas, canvasElement }) => {
+  play: async ({ canvas, canvasElement, globals }) => {
     await canvasElement.ownerDocument.fonts.ready
-    const buttons = canvas.getAllByRole('button', { name: /^Remove tag / })
+    const buttons = canvas.getAllByRole('button', {
+      name: globals.locale === 'ru' ? /^Удалить тег / : /^Remove tag /,
+    })
     await expect(buttons).toHaveLength(6)
     // Row breaks depend on the font. Even if two remove buttons line up
     // vertically, their 24px hit areas should have a gap between them.

@@ -134,13 +134,13 @@ const AlertDialogCancel: FC<ButtonProps> = ({
   children,
   ...props
 }) => {
-  const messages =
-    useOptionalSnowUI()?.messages.alertDialog ?? alertDefaults.alertDialog
+  const messages = useOptionalSnowUI()?.messages ?? alertDefaults
 
   return (
     <AlertDialogPrimitive.Cancel asChild>
       <Button variant={variant} size={size} label={label} {...props}>
-        {children ?? (label === undefined ? messages.cancel : undefined)}
+        {children ??
+          (label === undefined ? messages.alertDialog.cancel : undefined)}
       </Button>
     </AlertDialogPrimitive.Cancel>
   )

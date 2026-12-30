@@ -14,6 +14,7 @@ import {
   FormMessage,
 } from '../../react-hook-form'
 import { expectClosed } from '../../test/animations'
+import { mountedField } from '../../test/mountedField'
 import { Button } from '../Button'
 import { Label } from '../Label'
 import { Typography } from '../Text'
@@ -83,7 +84,9 @@ export const Default: Story = {
   },
   play: async ({ args, canvas, canvasElement, userEvent, step }) => {
     const page = within(canvasElement.ownerDocument.body)
-    const field = canvas.getByRole('combobox', { name: 'Stay' })
+    const field = await mountedField(() =>
+      canvas.getByRole('combobox', { name: 'Stay' }),
+    )
     const day = (name: RegExp) => page.getByRole('button', { name })
     await expect(field).toHaveTextContent('Jan 13 – 16, 2025')
 
@@ -356,7 +359,9 @@ export const InForm: Story = {
   render: () => <FormExample />,
   play: async ({ canvas, canvasElement, userEvent, step }) => {
     const page = within(canvasElement.ownerDocument.body)
-    const field = canvas.getByRole('combobox', { name: 'Stay' })
+    const field = await mountedField(() =>
+      canvas.getByRole('combobox', { name: 'Stay' }),
+    )
 
     await step(
       'submitting it empty shows the error and focuses it',

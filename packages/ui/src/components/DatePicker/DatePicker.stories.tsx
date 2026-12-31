@@ -14,7 +14,7 @@ import {
   FormMessage,
 } from '../../react-hook-form'
 import { expectClosed } from '../../test/animations'
-import { mountedField } from '../../test/mountedField'
+import { mountedField, useFieldReady } from '../../test/mountedField'
 import { Button } from '../Button'
 import { Label } from '../Label'
 import { Typography } from '../Text'
@@ -26,8 +26,9 @@ const Labelled = ({
   ...props
 }: Parameters<typeof DatePicker>[0] & { label?: string }) => {
   const id = useId()
+  const ready = useFieldReady()
   return (
-    <div className="flex w-72 flex-col gap-2">
+    <div data-field-ready={ready} className="flex w-72 flex-col gap-2">
       <Label htmlFor={id}>{label}</Label>
       <DatePicker id={id} {...props} />
     </div>
@@ -415,6 +416,7 @@ const formSchema = z.object({
 })
 
 const FormExample = () => {
+  const ready = useFieldReady()
   const [submitted, setSubmitted] = useState<Date>()
   const form = useForm<
     z.input<typeof formSchema>,
@@ -427,6 +429,7 @@ const FormExample = () => {
   return (
     <Form {...form}>
       <form
+        data-field-ready={ready}
         onSubmit={form.handleSubmit((values) => setSubmitted(values.due))}
         className="flex w-72 flex-col gap-6"
       >

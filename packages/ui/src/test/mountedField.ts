@@ -1,15 +1,20 @@
+import { useEffect, useState } from 'react'
 import { waitFor } from 'storybook/test'
 
-// Registering a custom Radix anchor can remount the trigger. Keep the
-// element only if a fresh role query still finds it after the first paint.
+// Radix registers the custom Popover anchor in a mount effect. Its state
+// update replaces the trigger. Queue our marker in the same effect pass
+// so it appears in the DOM with that update, even after a slow first paint.
+export function useFieldReady() {
+  const [ready, setReady] = useState(false)
+  useEffect(() => setReady(true), [])
+  return ready
+}
+
 export const mountedField = (getField: () => HTMLElement) =>
-  waitFor(async () => {
+  waitFor(() => {
     const field = getField()
-    await new Promise<void>((resolve) =>
-      requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-    )
-    if (!field.isConnected || getField() !== field) {
-      throw new Error('DatePicker trigger changed during mount')
+    if (!field.isConnected || !field.closest('[data-field-ready="true"]')) {
+      throw new Error('Waiting for DatePicker anchor registration')
     }
     return field
   })

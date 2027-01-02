@@ -1,5 +1,25 @@
 # Changelog
 
+## 5.4.0
+
+### Minor Changes
+
+- [#383](https://github.com/holakirr/snow-ui/pull/383) [`31d6f07`](https://github.com/holakirr/snow-ui/commit/31d6f07c72b4aceca841dab89430f111937c8a4e) Thanks [@holakirr](https://github.com/holakirr)! - PopoverContent, SelectContent, TooltipContent and the content and submenu content of ContextMenu and DropdownMenu accept `collisionStrategy="shift"` to slide the popup along the available space. The default remains `flip`.
+
+  Slider stays on Radix 1.6.4 so Home and End still target the first and last thumb of a range, and keyboard commits still precede changes.
+
+### Patch Changes
+
+- [#370](https://github.com/holakirr/snow-ui/pull/370) [`fbbe17c`](https://github.com/holakirr/snow-ui/commit/fbbe17cb9b408ace83a914bc59fc889f36913ed7) Thanks [@holakirr](https://github.com/holakirr)! - Build the packages with tsdown 0.23.11 and Rolldown 1.5.1. The runtime dependencies and supported peer versions stay the same.
+
+- [#377](https://github.com/holakirr/snow-ui/pull/377) [`4a008ca`](https://github.com/holakirr/snow-ui/commit/4a008caa09caf1cff645d1e4f5c9b1a6999f925a) Thanks [@holakirr](https://github.com/holakirr)! - Update the Radix dependencies for Avatar, Label, Progress and Separator to 1.3.5, 2.1.21, 1.2.5 and 1.2.4 respectively.
+
+- [#381](https://github.com/holakirr/snow-ui/pull/381) [`633f14d`](https://github.com/holakirr/snow-ui/commit/633f14d79bac94f0f4692c1360823ad2657657a3) Thanks [@holakirr](https://github.com/holakirr)! - Keep MultiSelect remove buttons on adjacent rows apart so clicking the bottom edge of one tag cannot remove the tag below it.
+
+- [#382](https://github.com/holakirr/snow-ui/pull/382) [`546c202`](https://github.com/holakirr/snow-ui/commit/546c202fb7417906849af1cd50bc19535afde741) Thanks [@holakirr](https://github.com/holakirr)! - Reduce the JavaScript bundled with Dialog, AlertDialog, Combobox and MultiSelect by loading only the parts of the components and icons they use.
+- Updated dependencies [[`fbbe17c`](https://github.com/holakirr/snow-ui/commit/fbbe17cb9b408ace83a914bc59fc889f36913ed7)]:
+  - @holakirr/snow-ui-icons@2.2.7
+
 ## 5.3.22
 
 ### Patch Changes

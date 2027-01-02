@@ -1,5 +1,11 @@
 # @holakirr/snow-ui-charts
 
+## 0.2.8
+
+### Patch Changes
+
+- [#370](https://github.com/holakirr/snow-ui/pull/370) [`fbbe17c`](https://github.com/holakirr/snow-ui/commit/fbbe17cb9b408ace83a914bc59fc889f36913ed7) Thanks [@holakirr](https://github.com/holakirr)! - Build the packages with tsdown 0.23.11 and Rolldown 1.5.1. The runtime dependencies and supported peer versions stay the same.
+
 ## 0.2.7
 
 ### Patch Changes

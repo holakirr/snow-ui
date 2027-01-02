@@ -10,7 +10,7 @@ import {
   TrashIcon,
 } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { expect, waitFor, within } from 'storybook/test'
 
 import { animationsEnded, expectClosed } from '../../test/animations'
@@ -52,6 +52,24 @@ const meta: Meta<typeof DropdownMenu> = {
 export default meta
 type Story = StoryObj<typeof DropdownMenu>
 
+// Radix installs its document keydown listener in a mount effect. An earlier
+// synthetic Enter opens the menu without marking it as keyboard navigation.
+function AccountMenu({ children }: { children: ReactNode }) {
+  const [ready, setReady] = useState(false)
+  useEffect(() => setReady(true), [])
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline" data-menu-ready={ready}>
+          Open
+        </Button>
+      </DropdownMenuTrigger>
+      {children}
+    </DropdownMenu>
+  )
+}
+
 export const Default: Story = {
   args: {},
   play: async ({ canvas, canvasElement, userEvent, step }) => {
@@ -59,6 +77,9 @@ export const Default: Story = {
     const trigger = canvas.getByRole('button', { name: 'Open' })
 
     await step('Enter opens the menu on its first item', async () => {
+      await waitFor(() =>
+        expect(trigger).toHaveAttribute('data-menu-ready', 'true'),
+      )
       trigger.focus()
       await userEvent.keyboard('{Enter}')
       const menu = await page.findByRole('menu')
@@ -142,10 +163,7 @@ export const Default: Story = {
     })
   },
   render: () => (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline">Open</Button>
-      </DropdownMenuTrigger>
+    <AccountMenu>
       <DropdownMenuContent side="top" className="w-56">
         <DropdownMenuLabel>My Account</DropdownMenuLabel>
         <DropdownMenuSeparator />
@@ -194,7 +212,7 @@ export const Default: Story = {
           <DropdownMenuShortcut keys={['⇧', '⌘', 'Q']} separator="" />
         </DropdownMenuItem>
       </DropdownMenuContent>
-    </DropdownMenu>
+    </AccountMenu>
   ),
 }
 
